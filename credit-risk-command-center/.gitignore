@@ -17,3 +17,6 @@ _*.png
 
 *.log
 .DS_Store
+
+.vercel
+.env*

@@ -1,0 +1,144 @@
+<h1>Document 7 — System Design Document</h1>
+
+<table>
+<thead><tr><th>Field</th><th>Value</th></tr></thead>
+<tbody>
+<tr><td><strong>Document Title</strong></td><td>System Design Document: AI Credit Risk Decision Engine</td></tr>
+<tr><td><strong>Version</strong></td><td>1.0</td></tr>
+<tr><td><strong>Date</strong></td><td>15 June 2026</td></tr>
+<tr><td><strong>Author</strong></td><td>Senior PM with Eng Architecture (Risk &amp; Decisioning)</td></tr>
+<tr><td><strong>Status</strong></td><td>For Architecture Review</td></tr>
+<tr><td><strong>Audience</strong></td><td>Engineering, Architecture, Security, MLOps</td></tr>
+<tr><td><strong>Purpose</strong></td><td>Define the technical architecture, components, data flow, and infrastructure for the engine</td></tr>
+</tbody>
+</table>
+
+<h2>1. Architecture Overview</h2>
+<h3>1.1 High-Level Component Diagram</h3>
+<pre>
+            +-------------------+        +--------------------+
+   LOS /    |   API Gateway     |        |   Streamlit        |
+   CRM ---> |  (Auth, Rate      |&lt;------&gt;|   Dashboard        |
+   Partner  |   Limit, Routing) |        |  (Analyst/Risk/CXO)|
+            +---------+---------+        +---------+----------+
+                      |                            |
+                      v                            v
+            +-------------------+        +--------------------+
+            |  FastAPI Service  |&lt;------&gt;|  AI Assistant (LLM)|
+            | /predict /score   |        |  grounded on SHAP  |
+            | /explain /batch   |        +--------------------+
+            +---------+---------+
+                      |
+        +-------------+--------------+-------------------+
+        v             v              v                   v
+  +-----------+ +-----------+ +-------------+   +------------------+
+  | Feature   | | ML Model  | | Decision    |   |  Explainability  |
+  | Store     | | Ensemble  | | Engine      |   |  (SHAP) Service  |
+  | (online)  | | LGBM+XGB  | | rules+bands |   +------------------+
+  +-----+-----+ +-----+-----+ +------+------+
+        |             |              |
+        v             v              v
+  +-------------------------------------------------+
+  |   Data Layer: Raw | Processed | Features |       |
+  |   Predictions | Audit  (S3 + Postgres + Redis)   |
+  +-------------------------------------------------+
+        ^                                   ^
+        |                                   |
+  +-----+------+                     +------+-------+
+  | Ingestion  |                     |   MLOps:      |
+  | Bureau/AA/ |                     | MLflow + CI/CD|
+  | LOS batch  |                     | + Monitoring  |
+  +------------+                     +--------------+
+</pre>
+
+<h3>1.2 Data Flow</h3>
+<p>An application enters via the API Gateway (real-time) or batch ingestion. Data is validated, enriched with bureau/AA pulls, and transformed into features (online feature store). The ML ensemble scores PD; the decision engine applies thresholds + policy rules to produce Approve/Review/Reject; the SHAP service attaches reasons. The decision, score, reasons, model version, and policy version are persisted to the predictions + audit stores. The dashboard and AI assistant read from these stores. MLOps monitors drift and performance continuously.</p>
+
+<h3>1.3 Technology Stack &amp; Rationale</h3>
+<table>
+<thead><tr><th>Layer</th><th>Choice</th><th>Rationale</th></tr></thead>
+<tbody>
+<tr><td>API</td><td>FastAPI (Python)</td><td>Async, fast, native OpenAPI, same language as ML stack</td></tr>
+<tr><td>ML</td><td>LightGBM + XGBoost, scikit-learn, SHAP</td><td>Best-in-class tabular performance + explainability</td></tr>
+<tr><td>Dashboard</td><td>Streamlit</td><td>Rapid analytics UI in Python, low maintenance</td></tr>
+<tr><td>Feature store</td><td>Feast / Redis (online) + S3/Parquet (offline)</td><td>Low-latency serving + point-in-time training correctness</td></tr>
+<tr><td>Datastore</td><td>PostgreSQL + S3 + Redis</td><td>Transactional + object + cache separation of concerns</td></tr>
+<tr><td>MLOps</td><td>MLflow + GitHub Actions</td><td>Registry, lineage, reproducible CI/CD</td></tr>
+<tr><td>LLM</td><td>Claude (Anthropic API)</td><td>Strong instruction-following + grounding for assistant</td></tr>
+<tr><td>Infra</td><td>AWS (ECS/EKS, RDS, S3, ElastiCache)</td><td>Managed, scalable, compliant</td></tr>
+</tbody>
+</table>
+
+<h2>2. Component Design</h2>
+<table>
+<thead><tr><th>Component</th><th>Responsibility</th><th>Inputs &rarr; Outputs</th><th>Technology</th><th>Scaling Strategy</th></tr></thead>
+<tbody>
+<tr><td>API Service</td><td>Serve scoring/decision requests</td><td>Application JSON &rarr; decision JSON</td><td>FastAPI + Uvicorn/Gunicorn</td><td>Horizontal pods behind ALB; autoscale on CPU/RPS</td></tr>
+<tr><td>ML Engine</td><td>Produce PD &amp; score</td><td>Feature vector &rarr; PD, score, band</td><td>LightGBM/XGBoost</td><td>Stateless replicas; model cached in memory; batch endpoint for bulk</td></tr>
+<tr><td>Decision Engine</td><td>Apply rules &amp; bands</td><td>Score + policy &rarr; decision</td><td>Python rules module</td><td>Stateless; config-driven; co-located with API</td></tr>
+<tr><td>Explainability Service</td><td>Generate SHAP reasons</td><td>Feature vector + model &rarr; reasons</td><td>SHAP</td><td>Async; cache per decision; precompute for batch</td></tr>
+<tr><td>Dashboard</td><td>Visualize metrics</td><td>Stores &rarr; charts</td><td>Streamlit</td><td>Read replicas; caching; scheduled aggregations</td></tr>
+<tr><td>Datastore</td><td>Persist data &amp; audit</td><td>All pipeline outputs</td><td>Postgres/S3/Redis</td><td>RDS multi-AZ; S3 lifecycle; Redis cluster</td></tr>
+<tr><td>MLOps</td><td>Train, register, monitor</td><td>Data &rarr; models, alerts</td><td>MLflow + GH Actions</td><td>Scheduled compute; ephemeral training jobs</td></tr>
+</tbody>
+</table>
+
+<h2>3. Data Architecture</h2>
+<ul>
+<li><strong>Data sources:</strong> LOS application data, credit bureau (CIBIL/CRIF/Experian), Account Aggregator cashflow, internal repayment history, alt-data (telco/device, optional).</li>
+<li><strong>Pipeline:</strong> Ingestion &rarr; validation (Great Expectations) &rarr; processing/cleaning &rarr; feature engineering (WOE/IV + derived) &rarr; model scoring &rarr; decision &rarr; persistence.</li>
+</ul>
+<table>
+<thead><tr><th>Zone</th><th>Contents</th><th>Store</th><th>Retention</th></tr></thead>
+<tbody>
+<tr><td>Raw</td><td>Unmodified source pulls</td><td>S3 (encrypted)</td><td>7 years (regulatory)</td></tr>
+<tr><td>Processed</td><td>Cleaned, normalized data</td><td>S3 / Postgres</td><td>3 years</td></tr>
+<tr><td>Features</td><td>Engineered feature vectors</td><td>Feast + S3</td><td>3 years (offline), TTL (online)</td></tr>
+<tr><td>Predictions</td><td>Scores, decisions, reasons</td><td>Postgres</td><td>7 years</td></tr>
+<tr><td>Audit</td><td>Lineage, policy/model versions</td><td>Postgres (append-only)</td><td>7+ years</td></tr>
+</tbody>
+</table>
+
+<h2>4. API Design Principles</h2>
+<ul>
+<li><strong>RESTful conventions:</strong> Resource-oriented paths, proper verbs, JSON payloads, consistent naming.</li>
+<li><strong>Authentication:</strong> API key for service-to-service + JWT for user context; RBAC enforced.</li>
+<li><strong>Rate limiting:</strong> Token-bucket per key; 429 with Retry-After on breach.</li>
+<li><strong>Error handling:</strong> Standard envelope <code>{error_code, message, request_id}</code>; 4xx for client, 5xx for server.</li>
+<li><strong>Versioning:</strong> URI versioning (/v1); backward-compatible changes only within a major version.</li>
+</ul>
+
+<h2>5. ML System Design</h2>
+<ul>
+<li><strong>Training pipeline:</strong> Offline feature build &rarr; train/validate/test split (out-of-time) &rarr; tune &rarr; calibrate &rarr; register in MLflow with metrics &amp; lineage.</li>
+<li><strong>Serving:</strong> Model loaded in-memory in stateless API replicas; warm start; fallback to scorecard if ML service unavailable.</li>
+<li><strong>A/B testing:</strong> Traffic split by hashed application ID; metrics tracked per arm; significance gate before promotion.</li>
+<li><strong>Champion/Challenger:</strong> Champion serves live decisions; challenger scores in shadow; comparative AUC/KS/PSI evaluated before swap.</li>
+</ul>
+
+<h2>6. Security Architecture</h2>
+<table>
+<thead><tr><th>Aspect</th><th>Control</th></tr></thead>
+<tbody>
+<tr><td>AuthN/AuthZ</td><td>API key + JWT; RBAC by role (analyst/risk/RM/CXO/compliance)</td></tr>
+<tr><td>Encryption at rest</td><td>AES-256 (S3, RDS, EBS); KMS-managed keys</td></tr>
+<tr><td>Encryption in transit</td><td>TLS 1.2+ everywhere; mTLS for internal services</td></tr>
+<tr><td>PII handling</td><td>Tokenization/masking; least-privilege access; DPDP consent artifacts</td></tr>
+<tr><td>Audit logging</td><td>Append-only logs of access &amp; decisions; tamper-evident</td></tr>
+<tr><td>Secrets</td><td>AWS Secrets Manager; no secrets in code</td></tr>
+</tbody>
+</table>
+
+<h2>7. Infrastructure Decisions</h2>
+<ul>
+<li><strong>AWS architecture:</strong> ECS/EKS for services; RDS (Postgres, multi-AZ); S3 for object/data lake; ElastiCache (Redis); ALB; CloudWatch; KMS; Secrets Manager.</li>
+<li><strong>Cost estimate:</strong> ~&#8377;0.6&ndash;0.9 Cr/yr at 10k calls/day (compute, storage, serving, monitoring).</li>
+<li><strong>Disaster recovery:</strong> Multi-AZ RDS; S3 cross-region replication; IaC (Terraform) for rebuild; RPO &le; 1h, RTO &le; 4h.</li>
+<li><strong>SLA commitments:</strong> 99.9% API uptime; p99 latency &lt; 200 ms; drift alert within 24h of breach.</li>
+</ul>
+
+<h2>Next Steps | Open Questions | Owner | Review</h2>
+<p><strong>NEXT STEPS:</strong> Architecture review sign-off; finalize feature-store choice (Feast vs custom); Terraform IaC baseline; security threat model.</p>
+<p><strong>OPEN QUESTIONS:</strong> ECS vs EKS for v1.0? Managed vs self-hosted MLflow? Single-region vs multi-region at launch?</p>
+<p><strong>DOCUMENT OWNER:</strong> Senior PM + Eng Architecture</p>
+<p><strong>REVIEW DATE:</strong> 15 September 2026, or on major architecture change.</p>

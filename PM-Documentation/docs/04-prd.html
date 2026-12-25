@@ -1,0 +1,218 @@
+<h1>Document 4 — Product Requirements Document (PRD)</h1>
+
+<table>
+<thead><tr><th>Field</th><th>Value</th></tr></thead>
+<tbody>
+<tr><td><strong>Product Name</strong></td><td>AI Credit Risk Decision Engine</td></tr>
+<tr><td><strong>Version</strong></td><td>1.0</td></tr>
+<tr><td><strong>Status</strong></td><td>Draft</td></tr>
+<tr><td><strong>PM Owner</strong></td><td>Senior Product Manager, Risk &amp; Decisioning</td></tr>
+<tr><td><strong>Date</strong></td><td>15 June 2026</td></tr>
+<tr><td><strong>Stakeholders</strong></td><td>Risk, Tech, Business, Compliance</td></tr>
+<tr><td><strong>Audience</strong></td><td>Engineering, Risk, Product, Compliance, QA</td></tr>
+<tr><td><strong>Purpose</strong></td><td>Define the requirements, scope, and success criteria for v1.0 of the decision engine</td></tr>
+</tbody>
+</table>
+
+<h2>1. Problem Statement</h2>
+<p>Our current underwriting relies on rules and a legacy scorecard that under-rank-order risk, produce inconsistent decisions, lack per-decision explainability, and surface risk degradation late. Under the FLDG 5% cap we retain more tail risk, so PD accuracy is now directly material to P&amp;L. We need a unified, explainable, production-grade engine that improves loss rates and approval rates simultaneously while satisfying RBI and DPDP requirements.</p>
+
+<h2>2. Goals and Non-Goals</h2>
+<h3>Goals</h3>
+<ul>
+<li>Deliver an ML scoring engine (LightGBM + XGBoost) with a governed scorecard and risk bands.</li>
+<li>Automate Approve / Review / Reject decisions with straight-through-processing.</li>
+<li>Provide SHAP-based, per-decision explanations and adverse-action reasons.</li>
+<li>Expose decisioning via a FastAPI backend and a Streamlit analytics dashboard.</li>
+<li>Ship an LLM underwriting assistant and an MLOps pipeline with drift monitoring.</li>
+</ul>
+<h3>Non-Goals (v1.0)</h3>
+<ul>
+<li>Collections / recovery optimization.</li>
+<li>Secured-lending (mortgage/auto) specific underwriting.</li>
+<li>Fully autonomous approval with no human-in-the-loop on the Review band.</li>
+<li>External white-label productization (planned later).</li>
+</ul>
+
+<h2>3. Success Metrics</h2>
+<table>
+<thead><tr><th>Tier</th><th>Metric</th><th>Target</th></tr></thead>
+<tbody>
+<tr><td>Primary</td><td>AUC</td><td>&ge; 0.78</td></tr>
+<tr><td>Primary</td><td>KS statistic</td><td>&ge; 35</td></tr>
+<tr><td>Primary</td><td>Gini</td><td>&ge; 0.55</td></tr>
+<tr><td>Primary</td><td>Default rate reduction</td><td>10&ndash;15% relative</td></tr>
+<tr><td>Secondary</td><td>Approval rate (safe segments)</td><td>+5&ndash;8 pp</td></tr>
+<tr><td>Secondary</td><td>Decision TAT</td><td>&minus;60 to &minus;70%</td></tr>
+<tr><td>Secondary</td><td>Analyst productivity (cases/day)</td><td>+50%</td></tr>
+<tr><td>Guardrail</td><td>False positive rate (good rejected as bad)</td><td>No increase vs baseline</td></tr>
+<tr><td>Guardrail</td><td>Explainability coverage</td><td>100% of decisions</td></tr>
+<tr><td>Guardrail</td><td>Regulatory compliance (audit pass)</td><td>100%</td></tr>
+</tbody>
+</table>
+
+<h2>4. User Stories</h2>
+<table>
+<thead><tr><th>ID</th><th>User Story</th><th>Priority</th></tr></thead>
+<tbody>
+<tr><td>US-01</td><td>As a Credit Analyst, I want a unified case view with score, band, and reasons, so that I can decide quickly and consistently.</td><td>P0</td></tr>
+<tr><td>US-02</td><td>As a Credit Analyst, I want SHAP top-5 reasons per decision, so that I can justify my sign-off.</td><td>P0</td></tr>
+<tr><td>US-03</td><td>As a Credit Analyst, I want a recommended decision with a confidence indicator, so that I can prioritize my review effort.</td><td>P0</td></tr>
+<tr><td>US-04</td><td>As a Credit Analyst, I want to capture overrides with a mandatory reason, so that exceptions are auditable.</td><td>P1</td></tr>
+<tr><td>US-05</td><td>As a Credit Analyst, I want one-click decision memos, so that I save documentation time.</td><td>P1</td></tr>
+<tr><td>US-06</td><td>As a Risk Manager, I want a real-time portfolio risk dashboard, so that I can monitor PD, DPD, and NPA trends.</td><td>P0</td></tr>
+<tr><td>US-07</td><td>As a Risk Manager, I want PSI/CSI drift alerts, so that I can act before losses materialize.</td><td>P0</td></tr>
+<tr><td>US-08</td><td>As a Risk Manager, I want a what-if threshold simulator, so that I can model approval-vs-loss trade-offs.</td><td>P1</td></tr>
+<tr><td>US-09</td><td>As a Risk Manager, I want champion/challenger A/B testing, so that I can safely roll out model changes.</td><td>P1</td></tr>
+<tr><td>US-10</td><td>As a Risk Manager, I want vintage and cohort analysis, so that I can track portfolio quality over time.</td><td>P2</td></tr>
+<tr><td>US-11</td><td>As a Relationship Manager, I want an instant indicative decision, so that I can set customer expectations at the point of sale.</td><td>P0</td></tr>
+<tr><td>US-12</td><td>As a Relationship Manager, I want plain-language decline reasons, so that I can communicate clearly with customers.</td><td>P1</td></tr>
+<tr><td>US-13</td><td>As a Relationship Manager, I want real-time application status, so that I can keep customers informed.</td><td>P1</td></tr>
+<tr><td>US-14</td><td>As a Relationship Manager, I want "what would change this decision" guidance, so that I can guide customers to re-qualify.</td><td>P2</td></tr>
+<tr><td>US-15</td><td>As a CXO, I want an executive command center, so that I can see approval rate, NPA, and yield at a glance.</td><td>P0</td></tr>
+<tr><td>US-16</td><td>As a CXO, I want a growth-vs-risk what-if simulator, so that I can make strategic trade-off decisions.</td><td>P1</td></tr>
+<tr><td>US-17</td><td>As a CXO, I want a regulatory-readiness indicator, so that I can assure the board and RBI.</td><td>P2</td></tr>
+<tr><td>US-18</td><td>As a Compliance Officer, I want auto-generated adverse-action reasons, so that every decline is defensible.</td><td>P0</td></tr>
+<tr><td>US-19</td><td>As a Compliance Officer, I want bias and fairness reports, so that I can verify non-discrimination.</td><td>P1</td></tr>
+<tr><td>US-20</td><td>As a Compliance Officer, I want full model lineage and audit logs, so that I can respond to regulatory queries.</td><td>P0</td></tr>
+<tr><td>US-21</td><td>As a Backend Engineer, I want a documented /predict API, so that I can integrate the LOS.</td><td>P0</td></tr>
+<tr><td>US-22</td><td>As an ML Engineer, I want an MLflow model registry, so that I can version and promote models safely.</td><td>P1</td></tr>
+<tr><td>US-23</td><td>As a Credit Analyst, I want batch scoring, so that I can process bulk applications efficiently.</td><td>P2</td></tr>
+<tr><td>US-24</td><td>As a Risk Manager, I want automated model performance regression tests, so that quality never silently degrades.</td><td>P1</td></tr>
+</tbody>
+</table>
+
+<h2>5. Functional Requirements</h2>
+<h3>Data Ingestion</h3>
+<table>
+<thead><tr><th>ID</th><th>Requirement</th></tr></thead>
+<tbody>
+<tr><td>FR-001</td><td>Ingest applicant data from LOS via API and batch file upload (CSV/Parquet).</td></tr>
+<tr><td>FR-002</td><td>Integrate credit bureau pulls (CIBIL/CRIF/Experian) with response normalization.</td></tr>
+<tr><td>FR-003</td><td>Ingest Account Aggregator cashflow data with consent artifact capture.</td></tr>
+<tr><td>FR-004</td><td>Validate inbound data against a schema with Great Expectations; reject/flag on failure.</td></tr>
+</tbody>
+</table>
+<h3>Feature Engineering</h3>
+<table>
+<thead><tr><th>ID</th><th>Requirement</th></tr></thead>
+<tbody>
+<tr><td>FR-005</td><td>Compute WOE/IV transformations for scorecard features with stored bin definitions.</td></tr>
+<tr><td>FR-006</td><td>Derive engineered features (DTI, FOIR, utilization, velocity, DPD aggregates).</td></tr>
+<tr><td>FR-007</td><td>Maintain a versioned feature store with point-in-time correctness.</td></tr>
+<tr><td>FR-008</td><td>Handle missing values per documented imputation policy per feature.</td></tr>
+</tbody>
+</table>
+<h3>ML Model Scoring</h3>
+<table>
+<thead><tr><th>ID</th><th>Requirement</th></tr></thead>
+<tbody>
+<tr><td>FR-009</td><td>Score applicants with a LightGBM + XGBoost ensemble producing PD.</td></tr>
+<tr><td>FR-010</td><td>Map PD to a calibrated credit score (e.g., 300&ndash;900) and risk band (A&ndash;E).</td></tr>
+<tr><td>FR-011</td><td>Generate SHAP values and top-N reason codes per scored applicant.</td></tr>
+<tr><td>FR-012</td><td>Support model versioning with deterministic, reproducible scoring.</td></tr>
+</tbody>
+</table>
+<h3>Decision Engine</h3>
+<table>
+<thead><tr><th>ID</th><th>Requirement</th></tr></thead>
+<tbody>
+<tr><td>FR-013</td><td>Apply configurable policy rules on top of the score to output Approve / Review / Reject.</td></tr>
+<tr><td>FR-014</td><td>Support straight-through-processing for Approve/Reject bands; route Review to analysts.</td></tr>
+<tr><td>FR-015</td><td>Capture analyst overrides with mandatory reason and full audit trail.</td></tr>
+<tr><td>FR-016</td><td>Support hard policy knockouts (e.g., fraud flag, KYC fail) independent of score.</td></tr>
+</tbody>
+</table>
+<h3>Dashboard</h3>
+<table>
+<thead><tr><th>ID</th><th>Requirement</th></tr></thead>
+<tbody>
+<tr><td>FR-017</td><td>Provide role-scoped multi-page Streamlit dashboard (analyst, risk, RM, CXO).</td></tr>
+<tr><td>FR-018</td><td>Display portfolio metrics: approval rate, PD, DPD buckets, NPA, vintage curves.</td></tr>
+<tr><td>FR-019</td><td>Provide a what-if threshold/policy simulator with projected impact.</td></tr>
+<tr><td>FR-020</td><td>Provide a single-case drill-down with score, band, SHAP reasons, and history.</td></tr>
+</tbody>
+</table>
+<h3>API</h3>
+<table>
+<thead><tr><th>ID</th><th>Requirement</th></tr></thead>
+<tbody>
+<tr><td>FR-021</td><td>Expose POST /predict, /score, /explain, /batch/predict endpoints.</td></tr>
+<tr><td>FR-022</td><td>Authenticate via API key + JWT with role-based authorization.</td></tr>
+<tr><td>FR-023</td><td>Enforce request validation, structured error responses, and rate limiting.</td></tr>
+<tr><td>FR-024</td><td>Version the API (/v1) and publish OpenAPI documentation.</td></tr>
+</tbody>
+</table>
+<h3>AI Assistant</h3>
+<table>
+<thead><tr><th>ID</th><th>Requirement</th></tr></thead>
+<tbody>
+<tr><td>FR-025</td><td>Provide an LLM assistant that explains a decision in plain language grounded in SHAP outputs.</td></tr>
+<tr><td>FR-026</td><td>Draft decision memos and adverse-action notices from structured decision data.</td></tr>
+<tr><td>FR-027</td><td>Constrain the assistant to retrieved facts (no fabrication) with guardrails and disclaimers.</td></tr>
+</tbody>
+</table>
+<h3>MLOps / Monitoring</h3>
+<table>
+<thead><tr><th>ID</th><th>Requirement</th></tr></thead>
+<tbody>
+<tr><td>FR-028</td><td>Register, version, and promote models via MLflow with stage gates.</td></tr>
+<tr><td>FR-029</td><td>Monitor data &amp; prediction drift (PSI/CSI) with alerting thresholds.</td></tr>
+<tr><td>FR-030</td><td>Run automated performance-regression and champion/challenger evaluation in CI/CD.</td></tr>
+</tbody>
+</table>
+
+<h2>6. Non-Functional Requirements</h2>
+<table>
+<thead><tr><th>Category</th><th>Requirement</th></tr></thead>
+<tbody>
+<tr><td>Performance</td><td>Single /predict latency &lt; 200 ms p99 (excluding bureau pull).</td></tr>
+<tr><td>Scalability</td><td>Sustain 10,000 API calls/day with headroom to 5&times; burst; horizontal scaling.</td></tr>
+<tr><td>Availability</td><td>99.9% uptime for the decision API; graceful degradation to scorecard fallback.</td></tr>
+<tr><td>Security</td><td>Encryption at rest (AES-256) and in transit (TLS 1.2+); role-based access control.</td></tr>
+<tr><td>Compliance</td><td>RBI digital-lending alignment, DPDP consent/minimization, 100% explainability &amp; audit logging.</td></tr>
+<tr><td>Observability</td><td>Structured logs, metrics, traces; alerting on latency, error rate, drift.</td></tr>
+</tbody>
+</table>
+
+<h2>7. Out of Scope (v1.0)</h2>
+<ul>
+<li>Collections/recovery and early-warning post-disbursal models.</li>
+<li>Secured-lending underwriting flows.</li>
+<li>External white-label / multi-tenant productization.</li>
+<li>Mobile-native apps (web/dashboard only for v1.0).</li>
+</ul>
+
+<h2>8. Open Questions</h2>
+<ul>
+<li>What is the agreed Review-band width (PD range routed to humans)?</li>
+<li>Which bureau(s) and alt-data sources are contractually and DPDP-cleared for v1.0?</li>
+<li>Is the LLM assistant in-scope for production v1.0 or pilot-only?</li>
+<li>What is the fallback behavior if the ML service is unavailable?</li>
+</ul>
+
+<h2>9. Dependencies</h2>
+<ul>
+<li>Bureau and Account Aggregator integration contracts.</li>
+<li>Access to historical labeled loan-performance data for training.</li>
+<li>Cloud (AWS) account, networking, and security sign-off.</li>
+<li>LOS/CRM integration endpoints from the engineering platform team.</li>
+</ul>
+
+<h2>10. Risks and Mitigations</h2>
+<table>
+<thead><tr><th>Risk</th><th>Mitigation</th></tr></thead>
+<tbody>
+<tr><td>Model drift degrades performance</td><td>PSI/CSI monitoring + automated retraining + champion/challenger</td></tr>
+<tr><td>Cold-start data quality</td><td>Shadow-mode rollout, Great Expectations validation</td></tr>
+<tr><td>Low analyst adoption</td><td>Human-in-the-loop, training, intuitive UX</td></tr>
+<tr><td>LLM hallucination in assistant</td><td>Grounding in SHAP facts, guardrails, human review on Review band</td></tr>
+<tr><td>Regulatory non-compliance</td><td>Explainability, bias testing, lineage, compliance sign-off gate</td></tr>
+</tbody>
+</table>
+
+<h2>Next Steps | Open Questions | Owner | Review</h2>
+<p><strong>NEXT STEPS:</strong> Finalize Review-band policy with Risk; confirm data sources; lock v1.0 scope; proceed to roadmap &amp; sprint planning.</p>
+<p><strong>OPEN QUESTIONS:</strong> See Section 8.</p>
+<p><strong>DOCUMENT OWNER:</strong> Senior Product Manager, Risk &amp; Decisioning</p>
+<p><strong>REVIEW DATE:</strong> 15 September 2026, or on scope change.</p>

@@ -1,7 +1,5 @@
 {
-  "rows": 307511,
-  "shards": 31,
-  "shardSize": 10000,
-  "generated": "2026-06-10",
-  "source": "Home Credit Default Risk — application_train.csv"
+  "rows": 407511,
+  "shards": 41,
+  "generated": "2026-07-29T15:30:00.000Z"
 }

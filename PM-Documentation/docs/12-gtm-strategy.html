@@ -1,0 +1,95 @@
+<h1>Document 12 — Go-To-Market Strategy</h1>
+
+<table>
+<thead><tr><th>Field</th><th>Value</th></tr></thead>
+<tbody>
+<tr><td><strong>Document Title</strong></td><td>Go-To-Market Strategy: AI Credit Risk Decision Engine</td></tr>
+<tr><td><strong>Version</strong></td><td>1.0</td></tr>
+<tr><td><strong>Date</strong></td><td>15 June 2026</td></tr>
+<tr><td><strong>Author</strong></td><td>Senior Product Manager, Risk &amp; Decisioning</td></tr>
+<tr><td><strong>Status</strong></td><td>Approved for Launch Planning</td></tr>
+<tr><td><strong>Audience</strong></td><td>Product, Business, Marketing, Partnerships, Support</td></tr>
+<tr><td><strong>Purpose</strong></td><td>Define positioning, segments, launch sequence, enablement, and post-launch metrics</td></tr>
+</tbody>
+</table>
+
+<h2>1. Product Positioning</h2>
+<p><strong>Positioning statement:</strong> For lending teams and partner NBFCs who need fast, accurate, and defensible credit decisions, the AI Credit Risk Decision Engine is an integrated decisioning platform that combines ML-grade accuracy with scorecard governance and per-decision explainability &mdash; unlike black-box scorers or rules-only systems, it delivers higher approvals and lower losses while remaining fully RBI- and DPDP-ready.</p>
+<table>
+<thead><tr><th>Persona</th><th>Value Proposition</th></tr></thead>
+<tbody>
+<tr><td>Credit Analyst</td><td>"Decide in minutes, not hours &mdash; one screen with score, reasons, and a recommendation."</td></tr>
+<tr><td>Risk Manager</td><td>"See risk before it hits the book &mdash; drift alerts, simulation, and champion/challenger."</td></tr>
+<tr><td>Relationship Manager</td><td>"Give customers instant, clear answers &mdash; protect the relationship even on a no."</td></tr>
+<tr><td>CXO / Business Head</td><td>"Steer growth and risk from one command center, with a regulator-ready story."</td></tr>
+<tr><td>Compliance</td><td>"Every decision explained, bias-tested, and audit-ready by default."</td></tr>
+</tbody>
+</table>
+<p><strong>Key differentiators:</strong></p>
+<ul>
+<li>Accuracy + governance together (ML ensemble + WOE/IV scorecard), not a trade-off.</li>
+<li>Native SHAP explainability and adverse-action reasons on 100% of decisions.</li>
+<li>Integrated stack: scoring, decisioning, dashboard, AI assistant, MLOps &mdash; not stitched tools.</li>
+<li>In-house IP, deployable internally or as an API to partners.</li>
+</ul>
+
+<h2>2. Target Segments (Prioritised)</h2>
+<table>
+<thead><tr><th>Priority</th><th>Segment</th><th>Why</th><th>Go-to-Market Motion</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>Internal credit team (internal tool)</td><td>Fastest value, full control, proves the model on our own book</td><td>Internal rollout + enablement</td></tr>
+<tr><td>2</td><td>Partner NBFCs using our API</td><td>Monetize proven engine; co-lending synergy</td><td>API partnerships, design partners</td></tr>
+<tr><td>3</td><td>Enterprise white-label buyers</td><td>Larger deals; broader reach</td><td>Direct sales, white-label licensing</td></tr>
+</tbody>
+</table>
+
+<h2>3. Launch Plan</h2>
+<table>
+<thead><tr><th>Stage</th><th>Timing</th><th>Audience</th><th>Goal</th><th>Exit Criteria</th></tr></thead>
+<tbody>
+<tr><td>Alpha</td><td>Week 14</td><td>Internal credit team (shadow mode)</td><td>Validate decisions vs analysts; gather feedback</td><td>Decision agreement &ge; 90%; no P1 bugs</td></tr>
+<tr><td>Beta</td><td>Week 18</td><td>3 partner NBFCs (limited live)</td><td>Validate API integration &amp; production performance</td><td>p99 &lt;200ms; AUC stable; partner sign-off</td></tr>
+<tr><td>GA</td><td>Week 22</td><td>Full internal + open API onboarding</td><td>Scale adoption &amp; value realization</td><td>Targets met; runbook &amp; support live</td></tr>
+</tbody>
+</table>
+
+<h2>4. Enablement Plan</h2>
+<ul>
+<li><strong>Training materials:</strong> Analyst quick-start guide, risk-manager dashboard walkthrough, RM cheat-sheet, API integration guide, admin/policy-config manual.</li>
+<li><strong>User onboarding flow:</strong> Role-based onboarding &rarr; guided first decision &rarr; sandbox practice &rarr; certification quiz for analysts.</li>
+<li><strong>Support documentation:</strong> FAQ, troubleshooting runbook, SLA &amp; escalation guide, API error reference, change log.</li>
+</ul>
+
+<h2>5. Post-Launch Metrics</h2>
+<table>
+<thead><tr><th>Metric</th><th>Definition</th><th>Target</th></tr></thead>
+<tbody>
+<tr><td>Adoption rate</td><td>% of eligible decisions made via the engine</td><td>&ge; 80% by GA+60 days</td></tr>
+<tr><td>Time to first prediction</td><td>Time from onboarding to first live decision (partners)</td><td>&lt; 2 weeks</td></tr>
+<tr><td>API error rate</td><td>% of 5xx responses</td><td>&lt; 0.5%</td></tr>
+<tr><td>Model performance in production</td><td>Live AUC / KS vs validation</td><td>Within 3% of validation</td></tr>
+<tr><td>Decision TAT</td><td>Median time to decision</td><td>&minus;60% vs baseline</td></tr>
+<tr><td>Analyst satisfaction (CSAT)</td><td>Post-rollout survey</td><td>&ge; 4/5</td></tr>
+</tbody>
+</table>
+
+<h2>6. Communication Plan</h2>
+<table>
+<thead><tr><th>Audience</th><th>Message</th><th>Channel</th><th>Cadence</th></tr></thead>
+<tbody>
+<tr><td>Internal stakeholders</td><td>Rollout progress, value realized, training</td><td>Town hall, email, Slack</td><td>Bi-weekly &rarr; monthly</td></tr>
+<tr><td>Credit/risk teams</td><td>How-to, changes, wins</td><td>Enablement sessions, docs</td><td>Per release</td></tr>
+<tr><td>External partners</td><td>Integration, SLA, roadmap</td><td>Partner portal, account mgr</td><td>Per milestone</td></tr>
+<tr><td>Regulatory / compliance</td><td>Explainability, bias, governance posture</td><td>Formal documentation</td><td>Quarterly / on request</td></tr>
+<tr><td>Leadership / board</td><td>Adoption, ROI, risk metrics</td><td>Exec dashboard, review deck</td><td>Monthly / quarterly</td></tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Insight:</strong> Lead the internal launch as the proof point; partner and white-label GTM should cite internal-book results (default reduction, approval lift) as the primary sales evidence.</li>
+</ul>
+
+<h2>Next Steps | Open Questions | Owner | Review</h2>
+<p><strong>NEXT STEPS:</strong> Recruit 3 beta NBFC design partners; build enablement kit; define partner pricing tiers.</p>
+<p><strong>OPEN QUESTIONS:</strong> What is the partner pricing model (per-decision vs subscription)? Do we market externally pre-GA or stay stealth until internal proof?</p>
+<p><strong>DOCUMENT OWNER:</strong> Senior Product Manager, Risk &amp; Decisioning</p>
+<p><strong>REVIEW DATE:</strong> 15 September 2026, or at each launch-stage gate.</p>

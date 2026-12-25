@@ -1,0 +1,114 @@
+<h1>Document 14 — Metrics Framework &amp; OKRs</h1>
+
+<table>
+<thead><tr><th>Field</th><th>Value</th></tr></thead>
+<tbody>
+<tr><td><strong>Document Title</strong></td><td>Metrics Framework &amp; OKRs: AI Credit Risk Decision Engine</td></tr>
+<tr><td><strong>Version</strong></td><td>1.0</td></tr>
+<tr><td><strong>Date</strong></td><td>15 June 2026</td></tr>
+<tr><td><strong>Author</strong></td><td>Senior Product Manager, Risk &amp; Decisioning</td></tr>
+<tr><td><strong>Status</strong></td><td>Approved</td></tr>
+<tr><td><strong>Audience</strong></td><td>Product, Risk, Engineering, Leadership</td></tr>
+<tr><td><strong>Purpose</strong></td><td>Define OKRs, the North Star, KPI tiers, metric definitions, A/B framework, and reporting cadence</td></tr>
+</tbody>
+</table>
+
+<h2>1. OKRs (Two Quarters)</h2>
+<p><strong>Objective 1 &mdash; Ship an accurate, explainable scoring engine.</strong></p>
+<ul>
+<li>KR1: Achieve validation AUC &ge; 0.78, KS &ge; 35, Gini &ge; 0.55 by end of Q1.</li>
+<li>KR2: Generate SHAP-based reasons on 100% of decisions by end of Q1.</li>
+<li>KR3: Pass model bias testing across monitored attributes with no critical disparate impact by Q2.</li>
+</ul>
+<p><strong>Objective 2 &mdash; Improve portfolio risk-return.</strong></p>
+<ul>
+<li>KR1: Reduce default rate by 10% relative on engine-decided book by end of Q2.</li>
+<li>KR2: Lift approval rate by +5 pp on safe segments without raising loss rate by Q2.</li>
+<li>KR3: Keep production AUC within 3% of validation across Q2.</li>
+</ul>
+<p><strong>Objective 3 &mdash; Deliver a reliable, fast production service.</strong></p>
+<ul>
+<li>KR1: Achieve p99 latency &lt; 200ms on /predict by end of Q1.</li>
+<li>KR2: Maintain 99.9% API uptime across Q2.</li>
+<li>KR3: Detect and alert on drift within 24h of threshold breach by Q2.</li>
+</ul>
+<p><strong>Objective 4 &mdash; Drive adoption and efficiency.</strong></p>
+<ul>
+<li>KR1: Reach 80% adoption of eligible decisions via the engine by end of Q2.</li>
+<li>KR2: Reduce median decision TAT by 60% by Q2.</li>
+<li>KR3: Achieve analyst CSAT &ge; 4/5 in post-rollout survey by Q2.</li>
+</ul>
+
+<h2>2. North Star Metric</h2>
+<ul>
+<li><strong>Definition:</strong> <em>Risk-adjusted approved volume</em> &mdash; the value of loans approved by the engine that perform within expected loss bounds (approved good volume net of expected loss).</li>
+<li><strong>Why this metric:</strong> It captures the core trade-off the product exists to optimize &mdash; growing approvals <em>and</em> controlling losses. Optimizing approvals alone invites NPA; minimizing losses alone starves growth. This single metric balances both.</li>
+<li><strong>How to measure:</strong> Sum of approved disbursal value &times; (1 &minus; realized/expected loss rate), tracked monthly by cohort and vintage-adjusted.</li>
+</ul>
+
+<h2>3. KPI Dashboard Design</h2>
+<h3>Tier 1 — CEO / Board (5)</h3>
+<ul>
+<li>Risk-adjusted approved volume (North Star)</li>
+<li>Portfolio NPA %</li>
+<li>Approval rate</li>
+<li>Return on Assets (RoA)</li>
+<li>Regulatory-readiness status</li>
+</ul>
+<h3>Tier 2 — Risk Manager (8)</h3>
+<ul>
+<li>PD calibration (predicted vs actual) &middot; KS / Gini (live) &middot; PSI/CSI drift &middot; DPD bucket distribution &middot; NPA trend &middot; approval-vs-loss curve &middot; override rate &middot; vintage curves</li>
+</ul>
+<h3>Tier 3 — Credit Analyst (10)</h3>
+<ul>
+<li>Cases in queue &middot; cases decided/day &middot; avg decision TAT &middot; auto-decision (STP) rate &middot; review-band volume &middot; override count &middot; top decline reasons &middot; score distribution &middot; pending escalations &middot; SLA adherence</li>
+</ul>
+<h3>Tier 4 — ML Engineer (8)</h3>
+<ul>
+<li>Live AUC/KS &middot; feature drift (PSI) &middot; prediction latency &middot; model version in prod &middot; retraining status &middot; data-quality pass rate &middot; champion/challenger delta &middot; calibration error (ECE)</li>
+</ul>
+
+<h2>4. Metrics Definitions</h2>
+<table>
+<thead><tr><th>Metric</th><th>Formula</th><th>Frequency</th><th>Owner</th><th>Target</th><th>Alert Threshold</th></tr></thead>
+<tbody>
+<tr><td>AUC</td><td>Area under ROC curve</td><td>Daily (live)</td><td>ML Lead</td><td>&ge; 0.78</td><td>&lt; 0.74</td></tr>
+<tr><td>KS</td><td>max(cum% good &minus; cum% bad)</td><td>Daily</td><td>ML Lead</td><td>&ge; 35</td><td>&lt; 30</td></tr>
+<tr><td>Gini</td><td>2&times;AUC &minus; 1</td><td>Daily</td><td>ML Lead</td><td>&ge; 0.55</td><td>&lt; 0.48</td></tr>
+<tr><td>Default rate</td><td>defaults / disbursed</td><td>Monthly</td><td>Risk Mgr</td><td>&minus;10% rel.</td><td>&gt; baseline</td></tr>
+<tr><td>Approval rate</td><td>approved / applied</td><td>Daily</td><td>Risk Mgr</td><td>+5 pp safe</td><td>&plusmn;5 pp swing</td></tr>
+<tr><td>PSI</td><td>&Sigma;(%a&minus;%e)&times;ln(%a/%e)</td><td>Daily</td><td>ML Lead</td><td>&lt; 0.1</td><td>&gt; 0.2</td></tr>
+<tr><td>p99 latency</td><td>99th pct response time</td><td>Real-time</td><td>Backend</td><td>&lt; 200ms</td><td>&gt; 250ms</td></tr>
+<tr><td>Uptime</td><td>up time / total time</td><td>Monthly</td><td>Backend</td><td>99.9%</td><td>&lt; 99.5%</td></tr>
+<tr><td>STP rate</td><td>auto-decided / total</td><td>Daily</td><td>PM</td><td>&ge; 70%</td><td>&lt; 50%</td></tr>
+<tr><td>Override rate</td><td>overrides / review cases</td><td>Weekly</td><td>Risk Mgr</td><td>&lt; 15%</td><td>&gt; 25%</td></tr>
+</tbody>
+</table>
+
+<h2>5. A/B Testing Framework</h2>
+<ul>
+<li><strong>What to test:</strong> Decision thresholds, feature sets, score bands, and challenger models.</li>
+<li><strong>Test design:</strong> Champion/challenger split by hashed application ID (e.g., 90/10 ramping to 50/50); identical input population; predefined primary metric (risk-adjusted approved volume).</li>
+<li><strong>Statistical significance:</strong> Two-sided test at &alpha; = 0.05, power 0.8; minimum sample size pre-computed; minimum 2-week run to cover weekly seasonality; account for outcome maturation (lagged labels).</li>
+<li><strong>Declaring a winner:</strong> Challenger wins if it improves the primary metric with statistical significance and no guardrail breach (loss rate, latency, fairness); otherwise retain champion.</li>
+</ul>
+
+<h2>6. Reporting Cadence</h2>
+<table>
+<thead><tr><th>Cadence</th><th>Report</th><th>Audience</th></tr></thead>
+<tbody>
+<tr><td>Daily</td><td>Operational metrics (latency, uptime, volumes, STP)</td><td>Eng, Ops, PM</td></tr>
+<tr><td>Weekly</td><td>Model performance (AUC/KS, drift, override rate)</td><td>ML, Risk</td></tr>
+<tr><td>Monthly</td><td>Portfolio analytics (NPA, default, approval-vs-loss, vintage)</td><td>Risk, Leadership</td></tr>
+<tr><td>Quarterly</td><td>OKR review &amp; North Star trend</td><td>Leadership, Board</td></tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Insight:</strong> Lagged outcomes mean approval-rate and latency move immediately, but default-rate impact matures over months &mdash; report leading indicators (score quality, drift) alongside lagging ones (NPA) to avoid false early conclusions.</li>
+</ul>
+
+<h2>Next Steps | Open Questions | Owner | Review</h2>
+<p><strong>NEXT STEPS:</strong> Instrument all metrics in the dashboard; wire alert thresholds; baseline pre-launch numbers for comparison.</p>
+<p><strong>OPEN QUESTIONS:</strong> What is the exact loss-maturation window for default-rate KRs? Is RoA owned by Finance or Product for reporting?</p>
+<p><strong>DOCUMENT OWNER:</strong> Senior Product Manager, Risk &amp; Decisioning</p>
+<p><strong>REVIEW DATE:</strong> Quarterly OKR review; full refresh 15 September 2026.</p>

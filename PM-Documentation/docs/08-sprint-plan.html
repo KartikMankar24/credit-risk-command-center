@@ -1,0 +1,163 @@
+<h1>Document 8 — Sprint Plan &amp; Backlog</h1>
+
+<table>
+<thead><tr><th>Field</th><th>Value</th></tr></thead>
+<tbody>
+<tr><td><strong>Document Title</strong></td><td>Sprint Plan &amp; Backlog: AI Credit Risk Decision Engine</td></tr>
+<tr><td><strong>Version</strong></td><td>1.0</td></tr>
+<tr><td><strong>Date</strong></td><td>15 June 2026</td></tr>
+<tr><td><strong>Author</strong></td><td>Senior Product Manager, Risk &amp; Decisioning (Scrum PO)</td></tr>
+<tr><td><strong>Status</strong></td><td>Approved for Execution</td></tr>
+<tr><td><strong>Audience</strong></td><td>Delivery Team, Engineering Manager, Stakeholders</td></tr>
+<tr><td><strong>Purpose</strong></td><td>Define the 16-week, 8-sprint delivery plan with goals, backlog, and DoD</td></tr>
+</tbody>
+</table>
+
+<h2>Team Structure</h2>
+<table>
+<thead><tr><th>Role</th><th>Count</th><th>Focus</th></tr></thead>
+<tbody>
+<tr><td>Product Manager (PO)</td><td>1</td><td>Backlog, priorities, stakeholders</td></tr>
+<tr><td>ML Engineers</td><td>2</td><td>Modeling, scorecard, SHAP, MLOps</td></tr>
+<tr><td>Data Engineer</td><td>1</td><td>Pipelines, feature store, data quality</td></tr>
+<tr><td>Backend Engineer</td><td>1</td><td>FastAPI, decision engine, integration</td></tr>
+<tr><td>Frontend/Dashboard Engineer</td><td>1</td><td>Streamlit dashboard, UX</td></tr>
+<tr><td>QA Engineer</td><td>1</td><td>Test automation, ML &amp; API testing</td></tr>
+</tbody>
+</table>
+<p><strong>Team velocity assumption:</strong> ~32&ndash;38 story points per 2-week sprint at steady state (lower in Sprint 0&ndash;1 during ramp).</p>
+
+<h2>Sprint-by-Sprint Plan</h2>
+
+<h3>Sprint 0 (Week 1&ndash;2) — Setup</h3>
+<table>
+<thead><tr><th>Item</th><th>Detail</th></tr></thead>
+<tbody>
+<tr><td>Goal</td><td>Environment, access, and data foundations ready</td></tr>
+<tr><td>Backlog (pts)</td><td>Repo &amp; CI/CD scaffold (5); AWS env + IaC (8); data access &amp; bureau contracts (5); MLflow setup (3); data dictionary draft (3)</td></tr>
+<tr><td>Assignments</td><td>DE: data access; BE: repo/CI; ML: MLflow; PM: contracts/dictionary</td></tr>
+<tr><td>Definition of Done</td><td>All envs provisioned; CI green; data sample accessible; tracking board live</td></tr>
+<tr><td>Review checklist</td><td>Access verified; security baseline; team onboarded; backlog groomed</td></tr>
+</tbody>
+</table>
+
+<h3>Sprint 1 (Week 3&ndash;4) — Data Pipeline + EDA</h3>
+<table>
+<thead><tr><th>Item</th><th>Detail</th></tr></thead>
+<tbody>
+<tr><td>Goal</td><td>Reliable ingestion + validated dataset + EDA insights</td></tr>
+<tr><td>Backlog (pts)</td><td>FR-001 ingestion (5); FR-004 Great Expectations (5); EDA notebooks (5); FR-002 bureau normalization (8); data quality report (3)</td></tr>
+<tr><td>Assignments</td><td>DE: ingestion + validation; ML: EDA; BE: bureau integration</td></tr>
+<tr><td>Definition of Done</td><td>Validated dataset versioned; EDA findings documented; pipeline reproducible</td></tr>
+<tr><td>Review checklist</td><td>Data quality thresholds met; lineage captured; stakeholders briefed</td></tr>
+</tbody>
+</table>
+
+<h3>Sprint 2 (Week 5&ndash;6) — Feature Engineering + Baseline Model</h3>
+<table>
+<thead><tr><th>Item</th><th>Detail</th></tr></thead>
+<tbody>
+<tr><td>Goal</td><td>Feature set + baseline LightGBM (E1-S1)</td></tr>
+<tr><td>Backlog (pts)</td><td>FR-005 WOE/IV (8); FR-006 engineered features (5); FR-007 feature store (8); E1-S1 baseline (5)</td></tr>
+<tr><td>Assignments</td><td>ML: modeling + WOE/IV; DE: feature store; QA: data tests</td></tr>
+<tr><td>Definition of Done</td><td>Baseline AUC &ge; 0.74 logged to MLflow; features documented</td></tr>
+<tr><td>Review checklist</td><td>Metrics reviewed; feature IV ranked; no leakage confirmed</td></tr>
+</tbody>
+</table>
+
+<h3>Sprint 3 (Week 7&ndash;8) — Model Tuning + Scorecard</h3>
+<table>
+<thead><tr><th>Item</th><th>Detail</th></tr></thead>
+<tbody>
+<tr><td>Goal</td><td>Tuned ensemble + scorecard + SHAP (E1-S2/S3, E7-S1)</td></tr>
+<tr><td>Backlog (pts)</td><td>E1-S2 ensemble (8); E1-S4 calibration (5); E1-S3 score/bands (3); E7-S1 SHAP (5)</td></tr>
+<tr><td>Assignments</td><td>ML: tuning + calibration + SHAP; QA: model regression tests</td></tr>
+<tr><td>Definition of Done</td><td>AUC &ge; 0.78, KS &ge; 35, Gini &ge; 0.55; SHAP reasons generated</td></tr>
+<tr><td>Review checklist</td><td>Validation on out-of-time set; calibration verified; explainability reviewed</td></tr>
+</tbody>
+</table>
+
+<h3>Sprint 4 (Week 9&ndash;10) — Decision Engine + API</h3>
+<table>
+<thead><tr><th>Item</th><th>Detail</th></tr></thead>
+<tbody>
+<tr><td>Goal</td><td>Decisioning + core API live (E2, E4-S1/S2/S3)</td></tr>
+<tr><td>Backlog (pts)</td><td>E2-S1 thresholds (5); E2-S2 STP (5); E2-S3 knockouts (3); E4-S1 /predict (5); E4-S2 /score /explain (3); E4-S3 auth (5)</td></tr>
+<tr><td>Assignments</td><td>BE: API + decision engine; ML: scoring integration; QA: API tests</td></tr>
+<tr><td>Definition of Done</td><td>/predict returns decision &lt;200ms p99; auth enforced; tests pass</td></tr>
+<tr><td>Review checklist</td><td>Latency benchmarked; error handling verified; OpenAPI published</td></tr>
+</tbody>
+</table>
+
+<h3>Sprint 5 (Week 11&ndash;12) — Dashboard</h3>
+<table>
+<thead><tr><th>Item</th><th>Detail</th></tr></thead>
+<tbody>
+<tr><td>Goal</td><td>Role-scoped analytics dashboard (E3)</td></tr>
+<tr><td>Backlog (pts)</td><td>E3-S1 case view (5); E3-S2 portfolio KPIs (5); E3-S4 CXO view (5); E3-S3 simulator (8)</td></tr>
+<tr><td>Assignments</td><td>FE: dashboard; ML: metric computations; QA: data-accuracy tests</td></tr>
+<tr><td>Definition of Done</td><td>Pages load &lt;3s; KPIs accurate vs source; roles scoped</td></tr>
+<tr><td>Review checklist</td><td>UAT with analyst/risk; visual review; accuracy validated</td></tr>
+</tbody>
+</table>
+
+<h3>Sprint 6 (Week 13&ndash;14) — AI Assistant + MLOps</h3>
+<table>
+<thead><tr><th>Item</th><th>Detail</th></tr></thead>
+<tbody>
+<tr><td>Goal</td><td>LLM assistant pilot + monitoring (E5 pilot, E6)</td></tr>
+<tr><td>Backlog (pts)</td><td>E5-S1 explanation (8); E5-S4 guardrails (5); E6-S1 registry (5); E6-S2 drift alerts (5); E6-S3 CI/CD (5)</td></tr>
+<tr><td>Assignments</td><td>ML: assistant + MLOps; BE: assistant integration; QA: guardrail tests</td></tr>
+<tr><td>Definition of Done</td><td>Assistant grounded (no fabrication); drift alerts firing; CI gated</td></tr>
+<tr><td>Review checklist</td><td>Hallucination tests pass; alert thresholds set; compliance review</td></tr>
+</tbody>
+</table>
+
+<h3>Sprint 7 (Week 15&ndash;16) — Testing + Deployment</h3>
+<table>
+<thead><tr><th>Item</th><th>Detail</th></tr></thead>
+<tbody>
+<tr><td>Goal</td><td>Harden, test end-to-end, deploy to production (shadow &rarr; pilot)</td></tr>
+<tr><td>Backlog (pts)</td><td>E2-S4 overrides (3); E7-S2 adverse-action (3); E7-S4 audit lineage (5); load/security testing (8); shadow rollout (5)</td></tr>
+<tr><td>Assignments</td><td>QA: full test cycle; BE/ML: fixes; PM: go-live readiness</td></tr>
+<tr><td>Definition of Done</td><td>80%+ coverage; load &amp; security pass; production shadow live</td></tr>
+<tr><td>Review checklist</td><td>Go/no-go review; runbook ready; rollback tested; stakeholders signed off</td></tr>
+</tbody>
+</table>
+
+<h2>Backlog Grooming Checklist</h2>
+<ul>
+<li>Story has clear acceptance criteria (Given/When/Then).</li>
+<li>Dependencies identified and not blocking.</li>
+<li>Story is estimated (planning poker) and fits within a sprint.</li>
+<li>Test approach noted; data/access available.</li>
+<li>Priority confirmed against roadmap.</li>
+</ul>
+
+<h2>Definition of Ready (DoR)</h2>
+<ul>
+<li>User story written with persona, action, outcome.</li>
+<li>Acceptance criteria defined and testable.</li>
+<li>Dependencies resolved or scheduled.</li>
+<li>Estimated and prioritized; design/UX available where needed.</li>
+<li>No open blocking questions.</li>
+</ul>
+
+<h2>Definition of Done (DoD)</h2>
+<ul>
+<li>Code merged, reviewed, and CI green.</li>
+<li>Unit + integration tests written and passing (coverage target met).</li>
+<li>Acceptance criteria verified by QA.</li>
+<li>Documentation/OpenAPI updated.</li>
+<li>Deployed to the target environment; observability in place.</li>
+<li>Product Owner accepted.</li>
+</ul>
+
+<h2>Burn-down Chart Description</h2>
+<p>Each sprint tracks remaining story points (Y-axis) against working days (X-axis). The ideal line slopes linearly from total committed points to zero by sprint end. The actual line is updated daily at stand-up; deviations above the ideal line signal scope or blockers requiring PO action. A release burn-up complements this, tracking cumulative completed scope across all 8 sprints against the total v1.0 scope to forecast the go-live date.</p>
+
+<h2>Next Steps | Open Questions | Owner | Review</h2>
+<p><strong>NEXT STEPS:</strong> Confirm team availability; run Sprint 0 planning; baseline velocity after Sprint 1.</p>
+<p><strong>OPEN QUESTIONS:</strong> Is the LLM assistant a committed deliverable or stretch? Are there hard external integration dates that constrain Sprint 4?</p>
+<p><strong>DOCUMENT OWNER:</strong> Senior Product Manager (Scrum PO)</p>
+<p><strong>REVIEW DATE:</strong> Each sprint retro; plan refresh after Sprint 3.</p>

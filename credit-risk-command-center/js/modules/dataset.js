@@ -14,9 +14,18 @@ window.DatasetPage = (function () {
   function init(root) {
     const m = DATA.manifest;
     root.innerHTML = `<div class="page">
-      <div class="page__head"><div>
-        <div class="page__title">Dataset Manager</div>
-        <div class="page__sub">Upload, validate, and export lending datasets</div></div></div>
+      <div class="page__head" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
+        <div>
+          <div class="page__title">Dataset Manager</div>
+          <div class="page__sub">Upload, validate, evaluate risk %, and export lending datasets</div>
+        </div>
+        <button class="btn btn--primary btn--sm" id="btn-bulk-customers">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-right:6px">
+            <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6M22 11h-6"/>
+          </svg>
+          Bulk Upload Customers (DOC, PDF, Excel)
+        </button>
+      </div>
 
       <div class="grid-2" style="align-items:start">
         <div class="card"><div class="card__head"><div class="card__title">Active Dataset</div><div class="card__sub">Currently loaded in the platform</div></div>
@@ -37,12 +46,12 @@ window.DatasetPage = (function () {
           </div>
         </div>
 
-        <div class="card"><div class="card__head"><div class="card__title">Upload Dataset</div><div class="card__sub">CSV or XLSX · validated on import</div></div>
+        <div class="card"><div class="card__head"><div class="card__title">Upload Dataset & Customer Files</div><div class="card__sub">Supports Excel (.xlsx, .csv), Word (.docx, .doc), and PDF (.pdf)</div></div>
           <div class="card__body">
             <div class="dropzone" id="ds-drop">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12"/></svg>
-              <p><b>Drop a file</b> or click to browse</p><span class="muted text-xs">Supports .csv and .xlsx</span>
-              <input type="file" id="ds-file" accept=".csv,.xlsx,.xls" hidden/>
+              <p><b>Drop customer document</b> or click to browse</p><span class="muted text-xs">Supports .xlsx, .csv, .docx, .doc, and .pdf</span>
+              <input type="file" id="ds-file" accept=".csv,.xlsx,.xls,.docx,.doc,.pdf" hidden/>
             </div>
             <div class="seg mt-3" id="ds-mode">
               <button data-m="replace" class="active">Replace</button><button data-m="append">Append</button><button data-m="validate">Validate only</button>
@@ -66,6 +75,9 @@ window.DatasetPage = (function () {
     drop.ondrop = (e) => { e.preventDefault(); drop.classList.remove('drag'); if (e.dataTransfer.files[0]) handleFile(e.dataTransfer.files[0]); };
     file.onchange = (e) => { if (e.target.files[0]) handleFile(e.target.files[0]); };
 
+    const bulkBtn = document.getElementById('btn-bulk-customers');
+    if (bulkBtn) bulkBtn.onclick = () => CRUD.uploadBulkModal();
+
     document.querySelectorAll('#ds-mode button').forEach((b)=>b.onclick=()=>{ document.querySelectorAll('#ds-mode button').forEach((x)=>x.classList.remove('active')); b.classList.add('active'); });
 
     document.getElementById('ds-export-clean').onclick = exportClean;
@@ -75,6 +87,21 @@ window.DatasetPage = (function () {
   }
 
   function handleFile(f) {
+    const ext = f.name.split('.').pop().toLowerCase();
+    if (['docx', 'doc', 'pdf'].includes(ext)) {
+      CRUD.uploadBulkModal();
+      setTimeout(() => {
+        const fileIn = document.getElementById('bulk-file-input');
+        if (fileIn) {
+          const dt = new DataTransfer();
+          dt.items.add(f);
+          fileIn.files = dt.files;
+          fileIn.dispatchEvent(new Event('change'));
+        }
+      }, 200);
+      return;
+    }
+
     const mode = document.querySelector('#ds-mode button.active').dataset.m;
     Store.toast('Reading file…', f.name, 'info', 1500);
     const reader = new FileReader();

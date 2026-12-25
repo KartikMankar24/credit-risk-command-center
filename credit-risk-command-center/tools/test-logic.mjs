@@ -15,7 +15,7 @@ const ok = (cond, msg) => { if (cond) { pass++; } else { fail++; console.log('  
 
 // --- AI explanation for a real customer ---
 const c = pv.find((x) => x.id === 100100) || pv[0];
-const ai = AI.explain(c);
+const ai = await AI.explain(c);
 console.log(`Customer ${c.name} | CIBIL ${c.cibil} | ${c.riskBand} | PD ${(c.defaultProb*100).toFixed(1)}% | ${c.status}`);
 console.log(`AI: ${ai.decision} / ${ai.level} | -${ai.negatives.length} +${ai.positives.length}`);
 ok(['Approve','Review','Reject'].includes(ai.decision), 'AI decision valid');
@@ -23,8 +23,8 @@ ok(ai.negatives.length >= 1 && ai.positives.length >= 1, 'AI has factors');
 ok(typeof ai.recommendation === 'string' && ai.recommendation.length > 20, 'AI recommendation present');
 
 // --- decision-engine scorer monotonicity ---
-const lowRisk = AI.score({ income: 1500000, loanAmount: 800000, cibil: 800, creditUtil: 0.1, latePayments: 0, employmentType: 'Government Employee', existingLoans: 0 });
-const highRisk = AI.score({ income: 200000, loanAmount: 2000000, cibil: 480, creditUtil: 0.95, latePayments: 6, employmentType: 'Self-Employed (Gig)', existingLoans: 4 });
+const lowRisk = await AI.score({ income: 1500000, loanAmount: 800000, cibil: 800, creditUtil: 0.1, latePayments: 0, employmentType: 'Government Employee', existingLoans: 0 });
+const highRisk = await AI.score({ income: 200000, loanAmount: 2000000, cibil: 480, creditUtil: 0.95, latePayments: 6, employmentType: 'Self-Employed (Gig)', existingLoans: 4 });
 console.log(`Scorer low-risk: ${lowRisk.band} PD ${(lowRisk.pd*100).toFixed(1)}% ${lowRisk.decision}`);
 console.log(`Scorer high-risk: ${highRisk.band} PD ${(highRisk.pd*100).toFixed(1)}% ${highRisk.decision}`);
 ok(lowRisk.pd < highRisk.pd, 'scorer: low-risk PD < high-risk PD');
@@ -39,10 +39,10 @@ ok(F.riskLevel(0.05).tone === 'ok' && F.riskLevel(0.5).tone === 'bad', 'risk ton
 
 // --- aggregates integrity ---
 const a = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/aggregates.json')));
-ok(a.kpis.totalCustomers === 307511, 'aggregate total = 307511');
+ok(a.kpis.totalCustomers === 407511, 'aggregate total = 407511');
 ok(a.defaultRateByBand.P1 < a.defaultRateByBand.P5, 'default rate monotonic P1<P5');
 const bandSum = ['P1','P2','P3','P4','P5'].reduce((s,b)=>s+a.riskBand[b],0);
-ok(bandSum === 307511, 'risk band counts sum to total');
+ok(bandSum === a.kpis.totalCustomers, 'risk band counts sum to total');
 
 console.log(`\n${fail === 0 ? '✓ ALL PASS' : '✗ FAILURES'} — ${pass} passed, ${fail} failed`);
 process.exit(fail === 0 ? 0 : 1);

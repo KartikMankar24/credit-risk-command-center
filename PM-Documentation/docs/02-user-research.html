@@ -1,0 +1,164 @@
+<h1>Document 2 — User Research Report + Personas</h1>
+
+<table>
+<thead><tr><th>Field</th><th>Value</th></tr></thead>
+<tbody>
+<tr><td><strong>Document Title</strong></td><td>User Research Report &amp; Personas: AI Credit Risk Decision Engine</td></tr>
+<tr><td><strong>Version</strong></td><td>1.0</td></tr>
+<tr><td><strong>Date</strong></td><td>15 June 2026</td></tr>
+<tr><td><strong>Author</strong></td><td>Senior Product Manager, Risk &amp; Decisioning</td></tr>
+<tr><td><strong>Status</strong></td><td>Approved for Internal Circulation</td></tr>
+<tr><td><strong>Audience</strong></td><td>Product, Design, Risk, Engineering, Business</td></tr>
+<tr><td><strong>Purpose</strong></td><td>Capture the needs, workflows, and pain points of the five target user groups and translate them into actionable personas, JTBD, and empathy maps</td></tr>
+</tbody>
+</table>
+
+<h2>1. Research Methodology</h2>
+<p>This study uses a <strong>simulated qualitative research</strong> approach grounded in domain expertise, secondary research, and structured persona modeling, designed to mirror a real discovery sprint pending live access to internal users. The approach combined: (a) structured interview guides per role, (b) contextual workflow mapping ("day in the life"), and (c) success-metric elicitation tied to each role's KPIs.</p>
+<table>
+<thead><tr><th>Parameter</th><th>Detail</th></tr></thead>
+<tbody>
+<tr><td>Method</td><td>Simulated semi-structured interviews (12 archetypes), workflow shadowing, artifact review (current dashboards, decision memos)</td></tr>
+<tr><td>Sample frame</td><td>Credit analysts/underwriters, risk managers, relationship managers, business heads/CXOs, compliance officers</td></tr>
+<tr><td>Sample size (simulated)</td><td>12 in-depth sessions, 4 segments deep-dived into personas</td></tr>
+<tr><td>Duration</td><td>45&ndash;60 min per session</td></tr>
+<tr><td>Analysis</td><td>Thematic coding &rarr; affinity mapping &rarr; JTBD &amp; empathy synthesis</td></tr>
+<tr><td>Validation plan</td><td>Findings to be confirmed with 6&ndash;8 live internal users before PRD sign-off</td></tr>
+</tbody>
+</table>
+
+<h2>2. Key Findings by Segment</h2>
+<table>
+<thead><tr><th>Segment</th><th>Pain Points</th><th>Current Workflow</th><th>Unmet Needs</th><th>Success Metrics They Care About</th></tr></thead>
+<tbody>
+<tr><td><strong>Credit Analyst / Underwriter</strong></td><td>Manual document review; inconsistent override logic; long TAT; alt-tabbing across bureau, banking, internal tools</td><td>Pull bureau report &rarr; eyeball bank statements &rarr; apply rules in spreadsheet &rarr; write decision memo</td><td>Single screen with score + reasons; consistent policy; faster decisioning; audit trail</td><td>TAT per case, approval accuracy, override rate, cases/day</td></tr>
+<tr><td><strong>Risk Manager</strong></td><td>Late visibility into drift &amp; NPA build-up; hard to A/B test policy; reconciling model vs scorecard</td><td>Monthly MIS decks; manual cohort analysis; reactive policy tweaks</td><td>Real-time portfolio risk; drift alerts; champion/challenger; scenario simulation</td><td>PD calibration, NPA/DPD trends, Gini/KS stability, approval-loss trade-off</td></tr>
+<tr><td><strong>Relationship Manager</strong></td><td>No transparency on why a customer was declined; can't set expectations; slow turnaround hurts conversion</td><td>Submit application &rarr; wait for credit team &rarr; relay outcome to customer</td><td>Instant indicative decision; clear, communicable decline reasons; status tracking</td><td>Conversion rate, time-to-decision, customer satisfaction, disbursal volume</td></tr>
+<tr><td><strong>Business Head / CXO</strong></td><td>Trade-off between growth and risk is opaque; slow strategic levers; fragmented reporting</td><td>Consume board decks; quarterly reviews; rely on risk team summaries</td><td>One command center: approval rate, risk, profitability, what-if levers</td><td>Portfolio yield, NPA %, approval rate, RoA, growth vs risk balance</td></tr>
+<tr><td><strong>Compliance / Regulatory</strong></td><td>Hard to prove fair, explainable decisions; manual audit prep; adverse-action reason gaps</td><td>Pull samples for audit; manually verify reason codes; respond to RBI queries</td><td>Auto-generated adverse-action reasons; bias reports; full lineage &amp; versioning</td><td>Audit pass rate, explainability coverage, bias metrics, regulatory SLA adherence</td></tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Cross-cutting insight #1:</strong> Every role asks a version of the same question &mdash; "<em>why</em> this decision?" Explainability is not a compliance feature; it is the shared currency across all personas.</li>
+<li><strong>Cross-cutting insight #2:</strong> Speed and trust are in tension today. Users trade TAT for confidence; the product must deliver both via STP + transparent reasons.</li>
+</ul>
+
+<h2>3. User Personas</h2>
+
+<h3>Persona 1 &mdash; Priya Sharma, Credit Analyst</h3>
+<table>
+<thead><tr><th>Attribute</th><th>Detail</th></tr></thead>
+<tbody>
+<tr><td>Age / City / Experience</td><td>28 &middot; Mumbai &middot; 5 years in retail credit underwriting</td></tr>
+<tr><td>Role</td><td>Credit Analyst / Underwriter, unsecured personal loans</td></tr>
+<tr><td>Goals</td><td>(1) Clear her case queue faster without errors; (2) Make consistent, defensible decisions; (3) Reduce time spent reconciling bureau + banking data</td></tr>
+<tr><td>Pain Points</td><td>(1) Alt-tabs across 4&ndash;5 systems per case; (2) Override logic varies by analyst; (3) No single view of "why" behind a score</td></tr>
+<tr><td>Current Tools</td><td>Bureau portal (CIBIL/CRIF), bank-statement analyzer, Excel rule sheets, internal LOS, email</td></tr>
+<tr><td>What Success Looks Like</td><td>One screen: score, risk band, top reasons, recommended decision &mdash; decision in &lt;5 min with a clean audit trail</td></tr>
+<tr><td>Feature Wishlist</td><td>(1) Unified case view; (2) SHAP top-5 reasons; (3) Recommended decision with confidence; (4) One-click decision memo; (5) Override capture with mandatory reason</td></tr>
+</tbody>
+</table>
+<blockquote>"I don't want the model to decide for me &mdash; I want it to show me what it saw, so I can sign off in minutes instead of an hour."</blockquote>
+
+<h3>Persona 2 &mdash; Rajesh Iyer, Risk Manager</h3>
+<table>
+<thead><tr><th>Attribute</th><th>Detail</th></tr></thead>
+<tbody>
+<tr><td>Age / City / Experience</td><td>42 &middot; Bengaluru &middot; 16 years in credit risk &amp; portfolio management</td></tr>
+<tr><td>Role</td><td>Head of Credit Risk / Risk Manager</td></tr>
+<tr><td>Goals</td><td>(1) Keep NPA within risk appetite; (2) Optimize approval-rate vs loss trade-off; (3) Catch model drift before it hits the book</td></tr>
+<tr><td>Pain Points</td><td>(1) Drift &amp; degradation discovered late; (2) Policy changes are slow and hard to test; (3) Model vs scorecard reconciliation is manual</td></tr>
+<tr><td>Current Tools</td><td>SAS/Python notebooks, monthly MIS in Excel/PowerBI, bureau analytics, internal data warehouse</td></tr>
+<tr><td>What Success Looks Like</td><td>Live portfolio risk view with drift alerts, champion/challenger results, and a scenario simulator for threshold changes</td></tr>
+<tr><td>Feature Wishlist</td><td>(1) PSI/CSI drift dashboard; (2) Champion/challenger A/B; (3) What-if threshold simulator; (4) Cohort &amp; vintage analysis; (5) Auto PD-calibration monitoring</td></tr>
+</tbody>
+</table>
+<blockquote>"By the time NPA shows up in the MIS, the damage is three months old. I need the early-warning signal, not the post-mortem."</blockquote>
+
+<h3>Persona 3 &mdash; Aisha Khan, Relationship Manager</h3>
+<table>
+<thead><tr><th>Attribute</th><th>Detail</th></tr></thead>
+<tbody>
+<tr><td>Age / City / Experience</td><td>32 &middot; Delhi &middot; 8 years in sales &amp; customer relationships</td></tr>
+<tr><td>Role</td><td>Relationship Manager, retail &amp; SME acquisition</td></tr>
+<tr><td>Goals</td><td>(1) Maximize conversion; (2) Set accurate expectations with customers; (3) Reduce time-to-decision so customers don't drop off</td></tr>
+<tr><td>Pain Points</td><td>(1) No visibility into decline reasons; (2) Slow credit turnaround loses deals; (3) Can't give customers a clear next step</td></tr>
+<tr><td>Current Tools</td><td>CRM (Salesforce/LeadSquared), LOS, WhatsApp/phone, internal status tracker</td></tr>
+<tr><td>What Success Looks Like</td><td>Instant indicative decision at the point of sale with plain-language reasons she can share and act on</td></tr>
+<tr><td>Feature Wishlist</td><td>(1) Indicative pre-qualification; (2) Plain-language decline reasons; (3) Real-time status tracking; (4) "What would change this?" guidance; (5) Mobile-friendly view</td></tr>
+</tbody>
+</table>
+<blockquote>"When I can tell a customer exactly why and what to fix, I keep the relationship even on a 'no'. Silence is what loses me the deal."</blockquote>
+
+<h3>Persona 4 &mdash; Vikram Mehta, CXO / Business Head</h3>
+<table>
+<thead><tr><th>Attribute</th><th>Detail</th></tr></thead>
+<tbody>
+<tr><td>Age / City / Experience</td><td>52 &middot; Mumbai &middot; 25 years in banking &amp; fintech leadership</td></tr>
+<tr><td>Role</td><td>Chief Business Officer / Business Head, Lending</td></tr>
+<tr><td>Goals</td><td>(1) Grow the book profitably; (2) Balance growth vs risk; (3) Have a defensible regulatory story</td></tr>
+<tr><td>Pain Points</td><td>(1) Growth-vs-risk trade-off is opaque; (2) Strategic levers are slow to pull; (3) Reporting is fragmented across teams</td></tr>
+<tr><td>Current Tools</td><td>Board decks, BI dashboards (PowerBI/Tableau), risk &amp; finance summaries</td></tr>
+<tr><td>What Success Looks Like</td><td>A single command center showing approval rate, NPA, yield, and the ability to model strategic what-ifs in minutes</td></tr>
+<tr><td>Feature Wishlist</td><td>(1) Executive command center; (2) Growth-vs-risk what-if simulator; (3) Profitability/RoA view; (4) Regulatory-readiness indicator; (5) Drill-down from portfolio to segment</td></tr>
+</tbody>
+</table>
+<blockquote>"I don't need more dashboards. I need one screen that tells me if we're growing the right book &mdash; and lets me change the dials."</blockquote>
+
+<h2>4. Jobs To Be Done (JTBD)</h2>
+<ul>
+<li><strong>Priya (Analyst):</strong> "When I'm reviewing a loan application under time pressure, I want to see the score and the key reasons in one place, so I can make a consistent, defensible decision in minutes."</li>
+<li><strong>Rajesh (Risk Manager):</strong> "When portfolio risk starts shifting, I want early drift and performance alerts with simulation tools, so I can adjust policy before losses hit the book."</li>
+<li><strong>Aisha (RM):</strong> "When a customer applies at the point of sale, I want an instant indicative decision with clear reasons, so I can set expectations and protect the relationship."</li>
+<li><strong>Vikram (CXO):</strong> "When I'm steering the lending business, I want a single view of growth, risk, and profitability with what-if levers, so I can make fast, balanced strategic calls."</li>
+</ul>
+
+<h2>5. Empathy Maps</h2>
+
+<h3>Priya &mdash; Credit Analyst</h3>
+<table>
+<thead><tr><th>Says</th><th>Thinks</th><th>Does</th><th>Feels</th></tr></thead>
+<tbody>
+<tr><td>"Where's the latest bank statement?" "Is this an approve or a review?"</td><td>"I hope I'm not missing a red flag." "Did the last analyst handle this the same way?"</td><td>Alt-tabs across systems; cross-checks bureau vs banking; writes memo manually</td><td>Time-pressured, cautious, occasionally second-guessing</td></tr>
+</tbody>
+</table>
+
+<h3>Rajesh &mdash; Risk Manager</h3>
+<table>
+<thead><tr><th>Says</th><th>Thinks</th><th>Does</th><th>Feels</th></tr></thead>
+<tbody>
+<tr><td>"What's driving the DPD uptick?" "Can we test this threshold first?"</td><td>"Is the model still calibrated?" "Where's the next loss coming from?"</td><td>Runs cohort analysis; reviews MIS; tweaks policy reactively</td><td>Vigilant, accountable, frustrated by lagging data</td></tr>
+</tbody>
+</table>
+
+<h3>Aisha &mdash; Relationship Manager</h3>
+<table>
+<thead><tr><th>Says</th><th>Thinks</th><th>Does</th><th>Feels</th></tr></thead>
+<tbody>
+<tr><td>"How long will this take?" "What do I tell the customer?"</td><td>"I'll lose this lead if it's slow." "Why was this rejected?"</td><td>Chases credit team; updates CRM; manages customer expectations</td><td>Anxious about conversion, empathetic to customers, impatient with delays</td></tr>
+</tbody>
+</table>
+
+<h3>Vikram &mdash; CXO / Business Head</h3>
+<table>
+<thead><tr><th>Says</th><th>Thinks</th><th>Does</th><th>Feels</th></tr></thead>
+<tbody>
+<tr><td>"Are we growing the right book?" "What's our regulatory exposure?"</td><td>"Growth can't come at the cost of NPA." "Can I defend this to the board and RBI?"</td><td>Reviews board decks; sets targets; pulls strategic levers via the team</td><td>Strategic, results-driven, wary of regulatory and reputational risk</td></tr>
+</tbody>
+</table>
+
+<h2>Next Steps | Open Questions | Owner | Review</h2>
+<p><strong>NEXT STEPS:</strong></p>
+<ul>
+<li>Validate simulated findings with 6&ndash;8 live internal users before PRD sign-off.</li>
+<li>Prioritize the "unified case view + SHAP reasons" as the cross-persona hero feature.</li>
+<li>Feed persona feature wishlists into PRD user stories (Document 4).</li>
+</ul>
+<p><strong>OPEN QUESTIONS:</strong></p>
+<ul>
+<li>How much decision autonomy should analysts retain vs straight-through automation?</li>
+<li>Do RMs get a separate lightweight interface or a role-scoped view of the main app?</li>
+<li>What plain-language reason vocabulary is acceptable to compliance for customer-facing declines?</li>
+</ul>
+<p><strong>DOCUMENT OWNER:</strong> Senior Product Manager, Risk &amp; Decisioning</p>
+<p><strong>REVIEW DATE:</strong> 15 September 2026, or after live user-validation round.</p>

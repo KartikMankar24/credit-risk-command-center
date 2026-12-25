@@ -1,0 +1,131 @@
+<h1>Document 5 — Product Roadmap</h1>
+
+<table>
+<thead><tr><th>Field</th><th>Value</th></tr></thead>
+<tbody>
+<tr><td><strong>Document Title</strong></td><td>Product Roadmap: AI Credit Risk Decision Engine</td></tr>
+<tr><td><strong>Version</strong></td><td>1.0</td></tr>
+<tr><td><strong>Date</strong></td><td>15 June 2026</td></tr>
+<tr><td><strong>Author</strong></td><td>Senior Product Manager, Risk &amp; Decisioning</td></tr>
+<tr><td><strong>Status</strong></td><td>Approved for Planning</td></tr>
+<tr><td><strong>Audience</strong></td><td>Product, Engineering, Risk, Business, Leadership</td></tr>
+<tr><td><strong>Purpose</strong></td><td>Lay out the 12-month phased delivery plan, prioritization, and sequencing for the engine</td></tr>
+</tbody>
+</table>
+
+<h2>1. Phased Roadmap</h2>
+
+<h3>Phase 1 — Foundation (Month 1&ndash;2): "Build the Core"</h3>
+<table>
+<thead><tr><th>Aspect</th><th>Detail</th></tr></thead>
+<tbody>
+<tr><td>Theme</td><td>Establish data, pipeline, and baseline model</td></tr>
+<tr><td>Milestone</td><td>M1: Data pipeline + baseline scoring live in dev</td></tr>
+<tr><td>Features Shipped</td><td>Data ingestion &amp; validation; feature engineering (WOE/IV); baseline LightGBM model; EDA dashboards; MLflow setup</td></tr>
+<tr><td>Success Metric</td><td>Baseline AUC &ge; 0.74; clean validated training dataset</td></tr>
+<tr><td>Dependency</td><td>Historical labeled data; bureau data access</td></tr>
+<tr><td>Risk</td><td>Data quality / availability gaps</td></tr>
+</tbody>
+</table>
+
+<h3>Phase 2 — Intelligence (Month 3&ndash;4): "Make it Smart"</h3>
+<table>
+<thead><tr><th>Aspect</th><th>Detail</th></tr></thead>
+<tbody>
+<tr><td>Theme</td><td>Maximize model performance &amp; explainability</td></tr>
+<tr><td>Milestone</td><td>M2: Tuned ensemble + scorecard + SHAP explanations</td></tr>
+<tr><td>Features Shipped</td><td>XGBoost + LightGBM ensemble; hyperparameter tuning; calibrated scorecard &amp; risk bands; SHAP reason codes; decision engine (Approve/Review/Reject)</td></tr>
+<tr><td>Success Metric</td><td>AUC &ge; 0.78, KS &ge; 35, Gini &ge; 0.55; 100% decisions explained</td></tr>
+<tr><td>Dependency</td><td>Phase 1 pipeline &amp; features</td></tr>
+<tr><td>Risk</td><td>Overfitting; explainability vs accuracy trade-off</td></tr>
+</tbody>
+</table>
+
+<h3>Phase 3 — Production (Month 5&ndash;6): "Deploy and Monitor"</h3>
+<table>
+<thead><tr><th>Aspect</th><th>Detail</th></tr></thead>
+<tbody>
+<tr><td>Theme</td><td>Productionize, serve, and observe</td></tr>
+<tr><td>Milestone</td><td>M3: FastAPI in production + dashboard + monitoring</td></tr>
+<tr><td>Features Shipped</td><td>FastAPI endpoints (/predict, /score, /explain); Streamlit dashboard; drift monitoring (PSI/CSI); CI/CD; shadow-mode rollout</td></tr>
+<tr><td>Success Metric</td><td>p99 latency &lt; 200 ms; 99.9% uptime; shadow decisions match policy</td></tr>
+<tr><td>Dependency</td><td>Phase 2 model; AWS infra</td></tr>
+<tr><td>Risk</td><td>Latency / scaling; integration delays</td></tr>
+</tbody>
+</table>
+
+<h3>Phase 4 — Scale (Month 7&ndash;9): "Expand and Optimize"</h3>
+<table>
+<thead><tr><th>Aspect</th><th>Detail</th></tr></thead>
+<tbody>
+<tr><td>Theme</td><td>Scale volume &amp; optimize decisioning</td></tr>
+<tr><td>Milestone</td><td>M4: Champion/challenger + batch scoring + simulator</td></tr>
+<tr><td>Features Shipped</td><td>Champion/challenger A/B; what-if threshold simulator; batch scoring; vintage/cohort analytics; automated retraining</td></tr>
+<tr><td>Success Metric</td><td>Default rate &minus;10% relative; approval +5 pp; 10k calls/day sustained</td></tr>
+<tr><td>Dependency</td><td>Phase 3 production telemetry</td></tr>
+<tr><td>Risk</td><td>Policy mis-tuning; throughput limits</td></tr>
+</tbody>
+</table>
+
+<h3>Phase 5 — Advanced (Month 10&ndash;12): "AI-First Features"</h3>
+<table>
+<thead><tr><th>Aspect</th><th>Detail</th></tr></thead>
+<tbody>
+<tr><td>Theme</td><td>AI-assisted underwriting &amp; external readiness</td></tr>
+<tr><td>Milestone</td><td>M5: LLM assistant + bias suite + API monetization-ready</td></tr>
+<tr><td>Features Shipped</td><td>LLM underwriting assistant; auto memo &amp; adverse-action drafting; bias/fairness suite; alt-data models; external API hardening</td></tr>
+<tr><td>Success Metric</td><td>Analyst productivity +50%; 100% bias-tested; API partner pilot</td></tr>
+<tr><td>Dependency</td><td>Phases 1&ndash;4; LLM guardrails; compliance sign-off</td></tr>
+<tr><td>Risk</td><td>LLM hallucination; regulatory sensitivity</td></tr>
+</tbody>
+</table>
+
+<h2>2. Feature Prioritisation Matrix (Impact vs Effort)</h2>
+<table>
+<thead><tr><th>Feature</th><th>Impact (1-5)</th><th>Effort (1-5)</th><th>Priority</th></tr></thead>
+<tbody>
+<tr><td>ML scoring ensemble</td><td>5</td><td>4</td><td>P0 (Do first)</td></tr>
+<tr><td>Decision engine (Approve/Review/Reject)</td><td>5</td><td>3</td><td>P0 (Do first)</td></tr>
+<tr><td>SHAP explainability</td><td>5</td><td>3</td><td>P0 (Do first)</td></tr>
+<tr><td>FastAPI endpoints</td><td>5</td><td>2</td><td>P0 (Quick win)</td></tr>
+<tr><td>Data ingestion &amp; validation</td><td>4</td><td>3</td><td>P0</td></tr>
+<tr><td>Streamlit dashboard</td><td>4</td><td>3</td><td>P1</td></tr>
+<tr><td>Drift monitoring</td><td>4</td><td>2</td><td>P1 (Quick win)</td></tr>
+<tr><td>What-if simulator</td><td>4</td><td>3</td><td>P1</td></tr>
+<tr><td>Champion/challenger</td><td>4</td><td>4</td><td>P1</td></tr>
+<tr><td>LLM underwriting assistant</td><td>3</td><td>4</td><td>P2</td></tr>
+<tr><td>Bias/fairness suite</td><td>4</td><td>2</td><td>P1 (Quick win)</td></tr>
+<tr><td>Batch scoring</td><td>3</td><td>2</td><td>P2</td></tr>
+<tr><td>Alt-data models</td><td>3</td><td>5</td><td>P2 (Later)</td></tr>
+<tr><td>External API monetization</td><td>3</td><td>4</td><td>P2 (Later)</td></tr>
+</tbody>
+</table>
+
+<h2>3. MoSCoW Framework</h2>
+<table>
+<thead><tr><th>Category</th><th>Features</th></tr></thead>
+<tbody>
+<tr><td><strong>Must Have</strong></td><td>ML scoring ensemble; decision engine; SHAP explainability; FastAPI /predict /score /explain; data ingestion &amp; validation; scorecard &amp; risk bands; audit logging</td></tr>
+<tr><td><strong>Should Have</strong></td><td>Streamlit dashboard; drift monitoring; what-if simulator; champion/challenger; bias/fairness suite; MLflow registry</td></tr>
+<tr><td><strong>Could Have</strong></td><td>LLM underwriting assistant; batch scoring; vintage/cohort analytics; auto memo drafting</td></tr>
+<tr><td><strong>Won't Have (v1.0)</strong></td><td>Collections models; secured-lending flows; external white-label multi-tenancy; mobile-native apps</td></tr>
+</tbody>
+</table>
+
+<h2>4. Now / Next / Later</h2>
+<table>
+<thead><tr><th>Now (0&ndash;3 mo)</th><th>Next (3&ndash;6 mo)</th><th>Later (6&ndash;12 mo)</th></tr></thead>
+<tbody>
+<tr><td>Data pipeline; baseline + tuned model; scorecard; SHAP; decision engine</td><td>FastAPI; dashboard; drift monitoring; shadow rollout; CI/CD</td><td>Champion/challenger; simulator; batch; LLM assistant; bias suite; API hardening</td></tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Insight:</strong> Quick wins (FastAPI, drift monitoring, bias suite) are high-impact/low-effort and should be pulled forward to de-risk regulatory and integration milestones early.</li>
+<li><strong>Insight:</strong> The LLM assistant is deliberately last &mdash; it depends on a stable, explainable core and carries the highest compliance sensitivity.</li>
+</ul>
+
+<h2>Next Steps | Open Questions | Owner | Review</h2>
+<p><strong>NEXT STEPS:</strong> Translate phases into sprints (Document 8); confirm milestone gates with stakeholders; lock Phase 1 backlog.</p>
+<p><strong>OPEN QUESTIONS:</strong> Should API monetization be pulled into Phase 4? Is alt-data in or out of the 12-month window?</p>
+<p><strong>DOCUMENT OWNER:</strong> Senior Product Manager, Risk &amp; Decisioning</p>
+<p><strong>REVIEW DATE:</strong> Monthly milestone review; full refresh 15 September 2026.</p>

@@ -92,6 +92,7 @@ window.Shell = (function () {
         <div class="topbar__actions">
           <button class="icon-btn" id="tb-theme" data-tip="Toggle theme">${svg(I.sun)}</button>
           <button class="icon-btn" id="tb-bell" data-tip="Alerts"><span class="dot"></span>${svg(I.bell)}</button>
+          <button class="icon-btn" id="tb-logout" data-tip="Log out"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg></button>
           <div class="user-chip" id="tb-role">
             <div class="user-chip__avatar">${F.initials(role.label)}</div>
             <div class="user-chip__meta"><b>${role.label}</b><span>Switch role</span></div>
@@ -153,6 +154,13 @@ window.Shell = (function () {
 
     // role switcher
     document.getElementById('tb-role')?.addEventListener('click', openRoleModal);
+    
+    // logout
+    document.getElementById('tb-logout')?.addEventListener('click', () => {
+      localStorage.removeItem('crcc_auth');
+      window.location.href = ROOT + 'login.html';
+    });
+    
     // notifications
     document.getElementById('tb-bell')?.addEventListener('click', openNotes);
 

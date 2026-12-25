@@ -1,0 +1,140 @@
+<h1>Document 1 — Market Research Report</h1>
+
+<table>
+<thead><tr><th>Field</th><th>Value</th></tr></thead>
+<tbody>
+<tr><td><strong>Document Title</strong></td><td>Market Research Report: AI Credit Risk Decision Engine</td></tr>
+<tr><td><strong>Version</strong></td><td>1.0</td></tr>
+<tr><td><strong>Date</strong></td><td>15 June 2026</td></tr>
+<tr><td><strong>Author</strong></td><td>Senior Product Manager, Risk &amp; Decisioning</td></tr>
+<tr><td><strong>Status</strong></td><td>Approved for Internal Circulation</td></tr>
+<tr><td><strong>Audience</strong></td><td>Product, Risk, Strategy, Founders' Office, Compliance</td></tr>
+<tr><td><strong>Purpose</strong></td><td>Establish the market, competitive, technology, and regulatory baseline that justifies investment in an in-house AI Credit Risk Decision Engine</td></tr>
+</tbody>
+</table>
+
+<h2>1. Market Overview</h2>
+
+<h3>1.1 Market Size &amp; Growth</h3>
+<p>India's digital lending market is one of the fastest-growing financial services segments globally, propelled by deep smartphone penetration, the India Stack (Aadhaar, UPI, Account Aggregator), and a structurally underserved credit base. Disbursement volumes have moved from roughly <strong>USD 38&ndash;40 Bn in FY21</strong> to an estimated <strong>USD 130&ndash;140 Bn in FY24</strong>, with credible industry projections placing the market at <strong>USD 500&ndash;720 Bn by FY28&ndash;29</strong>.</p>
+
+<table>
+<thead><tr><th>Metric</th><th>FY24 (Est.)</th><th>FY28 (Projected)</th><th>CAGR (FY24&ndash;FY28)</th></tr></thead>
+<tbody>
+<tr><td>Digital lending disbursement value</td><td>USD ~130 Bn</td><td>USD ~515 Bn</td><td><strong>~40%</strong></td></tr>
+<tr><td>Digital share of total retail lending</td><td>~12%</td><td>~22&ndash;25%</td><td>&mdash;</td></tr>
+<tr><td>Active digital borrowers</td><td>~80&ndash;90 Mn</td><td>~180&ndash;200 Mn</td><td>~22%</td></tr>
+<tr><td>Avg. unsecured personal loan ticket size</td><td>&#8377;38,000&ndash;&#8377;65,000</td><td>&#8377;55,000&ndash;&#8377;90,000</td><td>~12%</td></tr>
+<tr><td>NBFC-Fintech co-lending AUM</td><td>&#8377;1.0&ndash;1.2 Lakh Cr</td><td>&#8377;3.5&ndash;4.0 Lakh Cr</td><td>~35%</td></tr>
+</tbody>
+</table>
+<blockquote>Figures are blended estimates drawn from RBI Financial Stability Reports, FACE (Fintech Association for Consumer Empowerment), and broker research. Treat as directional planning inputs, not audited figures.</blockquote>
+
+<h3>1.2 Key Growth Drivers</h3>
+<ul>
+<li><strong>The credit gap:</strong> MSME and retail credit demand-supply gap is estimated at <strong>&#8377;25&ndash;30 Lakh Cr</strong>, with ~160&ndash;190 Mn "credit-invisible" / thin-file consumers who lack a conventional bureau history.</li>
+<li><strong>India Stack rails:</strong> UPI (&gt;14 Bn monthly transactions) and Account Aggregator (AA) enable real-time, consent-based cashflow underwriting &mdash; moving lenders beyond static bureau scores.</li>
+<li><strong>Aadhaar-based onboarding:</strong> eKYC and Video-KYC compress customer onboarding TAT from days to minutes, making low-ticket, high-volume lending economically viable.</li>
+<li><strong>Smartphone + data democratization:</strong> 750+ Mn smartphone users generate alternative data (telco, device, transaction) usable for thin-file scoring.</li>
+<li><strong>Cost-of-acquisition compression:</strong> Embedded finance and BNPL distribution lower CAC, raising the premium on accurate, automated risk decisioning at scale.</li>
+</ul>
+
+<h3>1.3 Regulatory Environment</h3>
+<p>The regulatory regime has tightened materially since 2022, shifting the moat from "speed of disbursal" to <strong>governance, explainability, and capital discipline</strong>.</p>
+<ul>
+<li><strong>RBI Digital Lending Guidelines (2022, updated 2025):</strong> Mandate direct lender-borrower fund flow (no pass-through pooling), Key Fact Statement (KFS) with APR disclosure, cooling-off periods, and grievance redressal. Loan Service Providers (LSPs) and Digital Lending Apps (DLAs) must be tightly governed by the regulated entity (RE).</li>
+<li><strong>Default Loss Guarantee (DLG/FLDG) Norms (June 2023):</strong> Cap first-loss default guarantee at <strong>5% of the loan portfolio</strong>, with explicit structuring rules &mdash; this directly increases the value of accurate PD estimation, since lenders now retain more tail risk.</li>
+<li><strong>Digital Personal Data Protection Act (DPDP), 2023:</strong> Governs consent, purpose limitation, and data minimization for all PII used in underwriting &mdash; a hard constraint on feature sourcing and model inputs.</li>
+<li><strong>BNPL / Credit-line scrutiny:</strong> RBI's 2022 prohibition on loading credit lines onto PPIs (prepaid instruments) reshaped the BNPL market; survivors are bank/NBFC-backed with formal underwriting.</li>
+<li><strong>Model governance expectation:</strong> RBI's evolving stance signals a clear direction toward explainable, auditable, bias-tested credit models &mdash; penalizing opaque "black box" scoring.</li>
+</ul>
+<blockquote>Insight: Regulation is shifting competitive advantage from distribution to decisioning quality + governance. A lender that retains tail risk (post-FLDG cap) and must justify every decline (DPDP + RBI) is structurally advantaged by an explainable, well-calibrated ML engine &mdash; exactly the product proposed.</blockquote>
+
+<h2>2. Competitive Landscape</h2>
+<table>
+<thead><tr><th>Company</th><th>Product</th><th>Differentiator</th><th>Weakness</th><th>Target Segment</th></tr></thead>
+<tbody>
+<tr><td><strong>Navi</strong></td><td>App-first personal loans, home loans, UPI</td><td>Fully in-house tech stack, own NBFC licence, low-cost app distribution, large-ticket personal loans</td><td>Heavy reliance on unsecured book; margin pressure; brand still maturing in secured lending</td><td>Salaried &amp; self-employed urban borrowers, mass-affluent</td></tr>
+<tr><td><strong>Fibe (EarlySalary)</strong></td><td>Salary-advance, personal loans, EMI cards</td><td>Strong young-salaried focus, payroll-linked underwriting, embedded EMI partnerships</td><td>Concentration in early-career salaried; vulnerable to job-market cyclicality</td><td>Salaried millennials/Gen-Z, &#8377;2&ndash;7 LPA earners</td></tr>
+<tr><td><strong>KreditBee</strong></td><td>Small-ticket personal loans, line of credit</td><td>Deep thin-file / NTC underwriting, large self-employed reach, scale in low-ticket</td><td>Higher portfolio risk; regulatory scrutiny on collections; thin margins per loan</td><td>Young self-employed &amp; NTC borrowers, Tier 2/3</td></tr>
+<tr><td><strong>LendingKart</strong></td><td>MSME / SME working-capital loans</td><td>Cashflow-based SME underwriting, co-lending partnerships, GST/banking data depth</td><td>Limited consumer play; SME default cyclicality; capital-intensive</td><td>MSMEs, small business owners</td></tr>
+<tr><td><strong>CreditSea</strong></td><td>Credit-line / personal loans, financial wellness</td><td>Alternative-data scoring, financial-health framing, app engagement</td><td>Smaller scale; less established brand; data depth still building</td><td>Underserved salaried &amp; gig workers</td></tr>
+<tr><td><strong>Kissht / Ring</strong></td><td>BNPL, personal loans, EMI financing</td><td>Strong merchant/POS embedded distribution, checkout finance</td><td>Past regulatory/app-store turbulence; trust rebuilding; BNPL margin squeeze</td><td>Online shoppers, BNPL users, young urban</td></tr>
+<tr><td><strong>ZestMoney</strong></td><td>(Legacy) BNPL / checkout finance</td><td>First-mover BNPL brand, large merchant network at peak</td><td>Wound-down/distressed post-2023 (lending-partner exits, RBI PPI ruling) &mdash; cautionary case</td><td>(Historic) Online shoppers, NTC</td></tr>
+</tbody>
+</table>
+<blockquote>Insight: No competitor publicly differentiates on decisioning transparency + governance-as-a-product. Most compete on distribution, ticket size, or segment depth. The ZestMoney collapse demonstrates that distribution without resilient underwriting and regulatory alignment is fragile &mdash; validating an underwriting-first product thesis.</blockquote>
+
+<h2>3. Technology Benchmarks</h2>
+<h3>3.1 AI/ML Adoption in Credit Risk</h3>
+<table>
+<thead><tr><th>Capability</th><th>Market Norm (2026)</th><th>Leading Practice</th></tr></thead>
+<tbody>
+<tr><td>Scoring model</td><td>Logistic regression scorecard (WOE/IV) still dominant for regulatory comfort</td><td>Gradient-boosted ensembles (LightGBM/XGBoost) for ranking + scorecard for governance</td></tr>
+<tr><td>Alternative data</td><td>Bureau + bank statements</td><td>Bureau + AA cashflow + telco/device + transaction behavior</td></tr>
+<tr><td>Explainability</td><td>Reason codes (manual mapping)</td><td>SHAP-based, per-decision adverse-action reasons</td></tr>
+<tr><td>Decision automation</td><td>Rules engine + manual review queue</td><td>ML score &rarr; policy rules &rarr; straight-through-processing (STP) with review band</td></tr>
+<tr><td>Model ops</td><td>Manual retraining, ad-hoc monitoring</td><td>MLflow registry, automated drift detection, champion/challenger</td></tr>
+</tbody>
+</table>
+
+<h3>3.2 Scorecard vs ML Model Usage</h3>
+<p>The industry sits in a <strong>hybrid equilibrium</strong>. Pure logistic-regression scorecards (built on Weight-of-Evidence transformations and Information Value-based feature selection) remain the regulatory-safe default because they are monotonic, interpretable, and easily documented. However, leading lenders deploy ML ensembles (LightGBM/XGBoost) for superior rank-ordering (typically <strong>+5 to +12% AUC / +0.05&ndash;0.10 Gini</strong> uplift over a scorecard), then reconcile them with a governance scorecard and SHAP explanations. This dual-track approach captures ML performance while satisfying audit and adverse-action requirements.</p>
+
+<h3>3.3 Explainability &amp; Regulatory Trends</h3>
+<ul>
+<li><strong>From accuracy to accountability:</strong> Regulators increasingly expect every decline to carry a defensible, customer-communicable reason &mdash; favoring SHAP/reason-code architectures over opaque models.</li>
+<li><strong>Bias &amp; fairness testing</strong> is moving from "nice to have" to expected diligence, especially around proxy discrimination on gender/geography.</li>
+<li><strong>Model risk management (MRM):</strong> Validation, version control, and lineage are becoming table stakes; MLflow-style registries and reproducible pipelines are the emerging standard.</li>
+<li><strong>Continuous monitoring:</strong> PSI/CSI drift tracking and automated performance regression are differentiating mature lenders from challengers.</li>
+</ul>
+
+<h2>4. Market Gaps</h2>
+<p><strong>Where existing solutions fall short:</strong></p>
+<ul>
+<li><strong>Black-box vs. governance trade-off:</strong> Most ML-heavy lenders struggle to produce regulator-ready, per-decision explanations; most scorecard-only lenders sacrifice predictive power.</li>
+<li><strong>Fragmented tooling:</strong> Scoring, decisioning, dashboards, and monitoring are stitched from disconnected tools, creating reconciliation gaps and slow audit cycles.</li>
+<li><strong>Weak thin-file underwriting at governance grade:</strong> Alternative-data models exist but rarely with auditable explainability and bias controls.</li>
+<li><strong>Slow analyst workflows:</strong> Underwriters lack an integrated assistant that surfaces why a decision was made &mdash; leading to inconsistent overrides and long TAT.</li>
+<li><strong>Reactive monitoring:</strong> Drift and performance degradation are often caught after NPA spikes, not before.</li>
+</ul>
+<p><strong>The opportunity our product addresses:</strong> A single, production-grade engine that fuses ML accuracy (LightGBM + XGBoost) + scorecard governance (WOE/IV risk bands) + SHAP explainability + an LLM underwriting assistant + MLOps monitoring &mdash; closing the accuracy-vs-accountability gap that the market currently treats as a trade-off.</p>
+
+<h2>5. SWOT Analysis (Our Product)</h2>
+<table>
+<thead><tr><th></th><th>Helpful</th><th>Harmful</th></tr></thead>
+<tbody>
+<tr><td><strong>Internal</strong></td><td><strong>Strengths:</strong> Hybrid ML + scorecard for accuracy and governance; native SHAP explainability; integrated decision engine, dashboard, and MLOps; LLM assistant for analyst productivity; in-house IP (no vendor lock-in)</td><td><strong>Weaknesses:</strong> Build complexity &amp; talent dependency; cold-start needs quality labeled data; LLM assistant adds hallucination/compliance risk to manage; infra &amp; MLOps operating cost</td></tr>
+<tr><td><strong>External</strong></td><td><strong>Opportunities:</strong> &#8377;25&ndash;30 Lakh Cr credit gap; FLDG cap raises value of accurate PD; regulatory tailwind favoring explainable models; AA cashflow data; white-label/API monetization to partner NBFCs</td><td><strong>Threats:</strong> Regulatory tightening on data/models; established players with scale; potential commoditization of scoring APIs; macro credit cycle / NPA shocks; vendor decisioning SaaS competing on time-to-market</td></tr>
+</tbody>
+</table>
+
+<h2>6. TAM / SAM / SOM</h2>
+<p>Sizing is framed on the <strong>addressable spend for credit-decisioning technology and the underwriting value it unlocks</strong>, not gross disbursement.</p>
+<table>
+<thead><tr><th>Layer</th><th>Definition</th><th>Basis</th><th>Estimate (FY28)</th></tr></thead>
+<tbody>
+<tr><td><strong>TAM</strong></td><td>Total Indian digital-lending decisioning value pool &mdash; all REs needing ML risk decisioning (risk-tech spend + default-reduction value)</td><td>~USD 515 Bn disbursement &times; ~0.4&ndash;0.5% decisioning-tech + risk-value capture</td><td><strong>~USD 2.2&ndash;2.5 Bn</strong></td></tr>
+<tr><td><strong>SAM</strong></td><td>NBFC + fintech segment seeking modern, explainable ML decisioning (excludes captive-stack large banks &amp; pure-rules micro-lenders)</td><td>~45&ndash;55% of TAM serviceable by our deployment model (internal + API + white-label)</td><td><strong>~USD 1.0&ndash;1.2 Bn</strong></td></tr>
+<tr><td><strong>SOM</strong></td><td>Realistically capturable in 24&ndash;36 months: internal use + 8&ndash;15 partner NBFC API clients + 2&ndash;4 white-label deals</td><td>~3&ndash;5% of SAM</td><td><strong>~USD 35&ndash;55 Mn</strong></td></tr>
+</tbody>
+</table>
+<p><strong>Bottom-up SOM check:</strong> Internal book optimization (default reduction + approval-rate lift) + ~10 API partners at &#8377;1.5&ndash;4 Cr ARR each + early white-label licences &rarr; <strong>~&#8377;300&ndash;450 Cr (~USD 36&ndash;54 Mn)</strong> addressable value over the horizon, consistent with the top-down SOM.</p>
+
+<h2>Next Steps | Open Questions | Owner | Review</h2>
+<p><strong>NEXT STEPS:</strong></p>
+<ul>
+<li>Validate market-size estimates against latest RBI FSR (Jun 2026) and FACE quarterly data before board circulation.</li>
+<li>Commission a focused competitor teardown on decisioning/explainability claims (Navi, KreditBee, LendingKart).</li>
+<li>Feed the "accuracy-vs-accountability gap" thesis into the Business Case as the core differentiator.</li>
+<li>Confirm white-label/API monetization appetite with the Founders' Office to firm up SOM.</li>
+</ul>
+<p><strong>OPEN QUESTIONS:</strong></p>
+<ul>
+<li>Do we prioritize internal-book optimization or external API monetization for the first 12 months?</li>
+<li>Which alternative-data sources (AA, telco, device) are we cleared to use under DPDP for v1.0?</li>
+<li>What is the acceptable FLDG exposure that the risk appetite framework will tolerate?</li>
+<li>Should the LLM underwriting assistant be in scope for the initial regulatory narrative?</li>
+</ul>
+<p><strong>DOCUMENT OWNER:</strong> Senior Product Manager, Risk &amp; Decisioning</p>
+<p><strong>REVIEW DATE:</strong> 15 September 2026 (quarterly), or earlier upon a material RBI digital-lending circular.</p>

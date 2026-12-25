@@ -34,6 +34,7 @@ window.CustomersPage = (function () {
           <button class="btn btn--ghost btn--sm" id="bulk-dl" disabled><svg viewBox="0 0 24 24" width="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>Bulk Download (<span id="sel-n">0</span>)</button>
           <button class="btn btn--ghost btn--sm" id="bulk-assign" disabled><svg viewBox="0 0 24 24" width="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6M22 11h-6"/></svg>Assign to Queue</button>
           <button class="btn btn--ghost btn--sm" id="bulk-status" disabled><svg viewBox="0 0 24 24" width="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m9 11 3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>Set Status</button>
+          <button class="btn btn--ghost btn--sm" id="bulk-upload-cust"><svg viewBox="0 0 24 24" width="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12"/></svg>Upload Customers (DOC/PDF/Excel)</button>
           <button class="btn btn--primary btn--sm" id="add-cust"><svg viewBox="0 0 24 24" width="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>New Application</button>
         </div>
       </div>
@@ -216,6 +217,8 @@ window.CustomersPage = (function () {
     document.getElementById('bulk-dl').onclick = bulkDownload;
     document.getElementById('bulk-assign').onclick = bulkAssign;
     document.getElementById('bulk-status').onclick = bulkStatus;
+    const bulkUploadBtn = document.getElementById('bulk-upload-cust');
+    if (bulkUploadBtn) bulkUploadBtn.onclick = () => CRUD.uploadBulkModal(() => load());
     document.getElementById('add-cust').onclick = () => CRUD.addCustomer(() => load());
   }
 

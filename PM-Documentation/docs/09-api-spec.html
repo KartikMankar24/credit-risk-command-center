@@ -1,0 +1,221 @@
+<h1>Document 9 — API Specification</h1>
+
+<table>
+<thead><tr><th>Field</th><th>Value</th></tr></thead>
+<tbody>
+<tr><td><strong>Document Title</strong></td><td>API Specification: AI Credit Risk Decision Engine</td></tr>
+<tr><td><strong>Version</strong></td><td>1.0</td></tr>
+<tr><td><strong>Date</strong></td><td>15 June 2026</td></tr>
+<tr><td><strong>Author</strong></td><td>Senior PM + Backend Engineering</td></tr>
+<tr><td><strong>Status</strong></td><td>Draft for Integration</td></tr>
+<tr><td><strong>Audience</strong></td><td>Backend, Integration Partners, QA</td></tr>
+<tr><td><strong>Purpose</strong></td><td>Define the REST API contract for scoring, decisioning, and explainability</td></tr>
+<tr><td><strong>Base URL</strong></td><td>https://api.creditrisk-engine.com/v1</td></tr>
+</tbody>
+</table>
+
+<h2>Authentication Guide</h2>
+<p>All requests require an <code>X-API-Key</code> header (service identity) plus a Bearer JWT (user/role context) in the <code>Authorization</code> header. The JWT carries role claims (analyst/risk/rm/cxo/compliance) for RBAC. Keys are issued per environment and rotated quarterly.</p>
+<pre>
+X-API-Key: ak_live_8f3c...e21
+Authorization: Bearer eyJhbGciOiJIUzI1NiIs...
+</pre>
+
+<h2>POST /predict — Credit Decision</h2>
+<p>Returns a full credit decision (score, band, decision, reasons).</p>
+<table>
+<thead><tr><th>Field</th><th>Type</th><th>Validation</th></tr></thead>
+<tbody>
+<tr><td>application_id</td><td>string</td><td>required, unique</td></tr>
+<tr><td>age</td><td>integer</td><td>required, 18&ndash;75</td></tr>
+<tr><td>monthly_income</td><td>number</td><td>required, &gt; 0</td></tr>
+<tr><td>loan_amount</td><td>number</td><td>required, &gt; 0</td></tr>
+<tr><td>tenure_months</td><td>integer</td><td>required, 3&ndash;84</td></tr>
+<tr><td>employment_type</td><td>string</td><td>enum: salaried, self_employed</td></tr>
+<tr><td>bureau_score</td><td>integer</td><td>optional, 300&ndash;900</td></tr>
+<tr><td>existing_emi</td><td>number</td><td>optional, &ge; 0</td></tr>
+</tbody>
+</table>
+<p><strong>Example request:</strong></p>
+<pre>
+curl -X POST https://api.creditrisk-engine.com/v1/predict \
+  -H "X-API-Key: ak_live_8f3c...e21" \
+  -H "Authorization: Bearer eyJ..." \
+  -H "Content-Type: application/json" \
+  -d '{
+    "application_id": "APP-100245",
+    "age": 31,
+    "monthly_income": 65000,
+    "loan_amount": 300000,
+    "tenure_months": 36,
+    "employment_type": "salaried",
+    "bureau_score": 742,
+    "existing_emi": 8000
+  }'
+</pre>
+<p><strong>Success response (200):</strong></p>
+<pre>
+{
+  "application_id": "APP-100245",
+  "decision": "APPROVE",
+  "credit_score": 768,
+  "risk_band": "B",
+  "probability_of_default": 0.043,
+  "reasons": [
+    {"feature": "bureau_score", "impact": "+", "description": "Strong bureau history"},
+    {"feature": "foir", "impact": "+", "description": "Healthy obligations-to-income ratio"},
+    {"feature": "loan_to_income", "impact": "-", "description": "Moderate loan-to-income"}
+  ],
+  "model_version": "ensemble_v1.3",
+  "policy_version": "policy_v1.1",
+  "request_id": "req_7b21aa90"
+}
+</pre>
+<p><strong>Error response (422):</strong></p>
+<pre>
+{ "error_code": "VALIDATION_ERROR", "message": "age must be between 18 and 75", "request_id": "req_7b21aa91" }
+</pre>
+<table>
+<thead><tr><th>Status</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td>200</td><td>Decision returned</td></tr>
+<tr><td>401</td><td>Missing/invalid API key</td></tr>
+<tr><td>403</td><td>Insufficient role</td></tr>
+<tr><td>422</td><td>Validation error</td></tr>
+<tr><td>429</td><td>Rate limit exceeded</td></tr>
+<tr><td>500</td><td>Internal error</td></tr>
+</tbody>
+</table>
+<p><strong>Rate limit:</strong> 100 req/min per API key.</p>
+
+<h2>POST /score — Credit Score Only</h2>
+<p>Returns score and band without the full decision payload.</p>
+<pre>
+curl -X POST .../v1/score -H "X-API-Key: ..." -H "Authorization: Bearer ..." \
+  -d '{"application_id":"APP-100245","age":31,"monthly_income":65000,"loan_amount":300000,"tenure_months":36,"employment_type":"salaried"}'
+</pre>
+<pre>
+{ "application_id": "APP-100245", "credit_score": 768, "risk_band": "B", "probability_of_default": 0.043, "request_id": "req_a1" }
+</pre>
+<p><strong>Status codes:</strong> 200, 401, 422, 429, 500. <strong>Rate limit:</strong> 150 req/min.</p>
+
+<h2>POST /explain — SHAP Explanation</h2>
+<p>Returns SHAP-based feature attributions for a decision.</p>
+<pre>
+curl -X POST .../v1/explain -H "X-API-Key: ..." -H "Authorization: Bearer ..." \
+  -d '{"application_id":"APP-100245"}'
+</pre>
+<pre>
+{
+  "application_id": "APP-100245",
+  "base_value": 0.06,
+  "shap_values": [
+    {"feature": "bureau_score", "value": 742, "shap": -0.021},
+    {"feature": "foir", "value": 0.28, "shap": -0.015},
+    {"feature": "loan_to_income", "value": 4.6, "shap": +0.012}
+  ],
+  "request_id": "req_b2"
+}
+</pre>
+<p><strong>Status codes:</strong> 200, 401, 404 (unknown application), 429, 500. <strong>Rate limit:</strong> 100 req/min.</p>
+
+<h2>GET /health — Health Check</h2>
+<pre>
+curl .../v1/health
+{ "status": "healthy", "model_loaded": true, "uptime_seconds": 84211 }
+</pre>
+<p><strong>Status codes:</strong> 200 (healthy), 503 (unhealthy). <strong>Rate limit:</strong> unrestricted.</p>
+
+<h2>GET /model/info — Model Metadata</h2>
+<pre>
+{ "model_version": "ensemble_v1.3", "trained_on": "2026-05-20", "auc": 0.79, "ks": 37, "gini": 0.58, "features": 42 }
+</pre>
+<p><strong>Status codes:</strong> 200, 401. <strong>Rate limit:</strong> 60 req/min.</p>
+
+<h2>POST /batch/predict — Batch Scoring</h2>
+<p>Submits a batch job; returns a job ID; results polled or webhooked.</p>
+<pre>
+{ "job_id": "job_55ab", "status": "QUEUED", "submitted_records": 5000, "request_id": "req_c3" }
+</pre>
+<p><strong>Status codes:</strong> 202 (accepted), 401, 413 (payload too large), 429. <strong>Rate limit:</strong> 10 jobs/hour.</p>
+
+<h2>GET /customer/{id} — Customer History</h2>
+<pre>
+{ "customer_id": "CUST-9001", "applications": [ {"application_id":"APP-100245","decision":"APPROVE","date":"2026-06-10"} ], "request_id": "req_d4" }
+</pre>
+<p><strong>Status codes:</strong> 200, 401, 403, 404. <strong>Rate limit:</strong> 100 req/min.</p>
+
+<h2>POST /feedback — Model Feedback Loop</h2>
+<p>Submits realized outcome (e.g., default/repaid) for monitoring and retraining.</p>
+<pre>
+{ "application_id":"APP-100245", "outcome":"REPAID", "as_of":"2026-12-01" }
+</pre>
+<pre>
+{ "status": "RECORDED", "request_id": "req_e5" }
+</pre>
+<p><strong>Status codes:</strong> 200, 401, 422. <strong>Rate limit:</strong> 200 req/min.</p>
+
+<h2>GET /metrics — Portfolio Metrics</h2>
+<pre>
+{ "approval_rate": 0.47, "default_rate": 0.044, "avg_score": 731, "auc_live": 0.78, "psi": 0.07, "request_id": "req_f6" }
+</pre>
+<p><strong>Status codes:</strong> 200, 401, 403. <strong>Rate limit:</strong> 60 req/min.</p>
+
+<h2>Error Code Reference</h2>
+<table>
+<thead><tr><th>Error Code</th><th>HTTP</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td>AUTH_MISSING_KEY</td><td>401</td><td>API key absent or invalid</td></tr>
+<tr><td>AUTH_FORBIDDEN</td><td>403</td><td>Role lacks permission</td></tr>
+<tr><td>VALIDATION_ERROR</td><td>422</td><td>Request failed schema validation</td></tr>
+<tr><td>NOT_FOUND</td><td>404</td><td>Resource does not exist</td></tr>
+<tr><td>RATE_LIMITED</td><td>429</td><td>Too many requests</td></tr>
+<tr><td>PAYLOAD_TOO_LARGE</td><td>413</td><td>Batch exceeds size limit</td></tr>
+<tr><td>INTERNAL_ERROR</td><td>500</td><td>Unexpected server error</td></tr>
+<tr><td>SERVICE_UNAVAILABLE</td><td>503</td><td>Model/service not ready</td></tr>
+</tbody>
+</table>
+
+<h2>SDK Usage Example (Python)</h2>
+<pre>
+from creditrisk import Client
+
+client = Client(api_key="ak_live_...", jwt="eyJ...")
+
+decision = client.predict(
+    application_id="APP-100245",
+    age=31, monthly_income=65000, loan_amount=300000,
+    tenure_months=36, employment_type="salaried", bureau_score=742,
+)
+print(decision.decision, decision.credit_score, decision.risk_band)
+
+explanation = client.explain(application_id="APP-100245")
+for s in explanation.shap_values:
+    print(s.feature, s.shap)
+</pre>
+
+<h2>Webhook Documentation</h2>
+<p>Register a webhook URL to receive asynchronous events. Payloads are signed with an HMAC-SHA256 signature in the <code>X-Signature</code> header; verify before processing.</p>
+<table>
+<thead><tr><th>Event</th><th>Trigger</th><th>Payload</th></tr></thead>
+<tbody>
+<tr><td>batch.completed</td><td>Batch job finishes</td><td>{job_id, status, result_url}</td></tr>
+<tr><td>decision.created</td><td>New decision persisted</td><td>{application_id, decision, score}</td></tr>
+<tr><td>drift.alert</td><td>PSI/CSI threshold breached</td><td>{feature, psi, severity}</td></tr>
+</tbody>
+</table>
+
+<h2>Postman Collection Structure</h2>
+<ul>
+<li><strong>Folder: Auth</strong> — environment variables for API key &amp; JWT.</li>
+<li><strong>Folder: Scoring</strong> — /predict, /score, /explain requests with sample bodies.</li>
+<li><strong>Folder: Ops</strong> — /health, /model/info, /metrics.</li>
+<li><strong>Folder: Batch &amp; Customer</strong> — /batch/predict, /customer/{id}, /feedback.</li>
+<li><strong>Tests</strong> — status-code assertions and schema validation per request.</li>
+</ul>
+
+<h2>Next Steps | Open Questions | Owner | Review</h2>
+<p><strong>NEXT STEPS:</strong> Publish OpenAPI/Swagger; generate SDK; share Postman collection with integration partners.</p>
+<p><strong>OPEN QUESTIONS:</strong> Final rate limits per partner tier? Sync vs async for batch results delivery? mTLS for partner traffic?</p>
+<p><strong>DOCUMENT OWNER:</strong> Senior PM + Backend Engineering</p>
+<p><strong>REVIEW DATE:</strong> 15 September 2026, or on API contract change.</p>

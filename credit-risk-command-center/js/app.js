@@ -30,6 +30,13 @@ window.App = (function () {
 
   async function boot(page) {
     Store.applyTheme();
+    const isPagesDir = location.pathname.includes('/pages/');
+    const ROOT = isPagesDir ? '../' : './';
+    if (!localStorage.getItem('crcc_auth') && !location.pathname.endsWith('login.html')) {
+      window.location.href = ROOT + 'login.html';
+      return;
+    }
+    
     showLoader();
     const root = Shell.mount(page.key);
 

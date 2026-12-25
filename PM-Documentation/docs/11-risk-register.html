@@ -1,0 +1,82 @@
+<h1>Document 11 — Risk Register</h1>
+
+<table>
+<thead><tr><th>Field</th><th>Value</th></tr></thead>
+<tbody>
+<tr><td><strong>Document Title</strong></td><td>Risk Register: AI Credit Risk Decision Engine</td></tr>
+<tr><td><strong>Version</strong></td><td>1.0</td></tr>
+<tr><td><strong>Date</strong></td><td>15 June 2026</td></tr>
+<tr><td><strong>Author</strong></td><td>Senior Product Manager, Risk &amp; Decisioning</td></tr>
+<tr><td><strong>Status</strong></td><td>Active</td></tr>
+<tr><td><strong>Audience</strong></td><td>Risk, Engineering, Compliance, Leadership, PMO</td></tr>
+<tr><td><strong>Purpose</strong></td><td>Identify, assess, and assign mitigation ownership for all material project &amp; product risks</td></tr>
+</tbody>
+</table>
+
+<h2>1. Risk Register (Probability / Impact: H/M/L; Severity = combined)</h2>
+<table>
+<thead><tr><th>ID</th><th>Category</th><th>Description</th><th>Prob.</th><th>Impact</th><th>Severity</th><th>Mitigation</th><th>Owner</th><th>Status</th><th>Review</th></tr></thead>
+<tbody>
+<tr><td>R-01</td><td>Technical</td><td>Model drift degrades predictive power post-deployment</td><td>H</td><td>H</td><td>Critical</td><td>PSI/CSI monitoring, auto-retraining, champion/challenger</td><td>ML Lead</td><td>Open</td><td>Monthly</td></tr>
+<tr><td>R-02</td><td>Technical</td><td>Poor/incomplete training data quality</td><td>M</td><td>H</td><td>High</td><td>Great Expectations validation, data quality SLAs</td><td>Data Eng</td><td>Open</td><td>Bi-weekly</td></tr>
+<tr><td>R-03</td><td>Technical</td><td>API latency exceeds 200ms p99 under load</td><td>M</td><td>M</td><td>Medium</td><td>Caching, autoscaling, load testing, model optimization</td><td>Backend Eng</td><td>Open</td><td>Per sprint</td></tr>
+<tr><td>R-04</td><td>Technical</td><td>Feature leakage inflates offline metrics</td><td>M</td><td>H</td><td>High</td><td>Point-in-time features, out-of-time validation, review</td><td>ML Lead</td><td>Open</td><td>Per model</td></tr>
+<tr><td>R-05</td><td>Technical</td><td>ML service downtime blocks decisioning</td><td>L</td><td>H</td><td>High</td><td>Scorecard fallback, multi-AZ, health checks</td><td>Backend Eng</td><td>Open</td><td>Monthly</td></tr>
+<tr><td>R-06</td><td>Business</td><td>Low analyst adoption of the tool</td><td>M</td><td>H</td><td>High</td><td>Human-in-the-loop UX, training, change management</td><td>PM</td><td>Open</td><td>Monthly</td></tr>
+<tr><td>R-07</td><td>Business</td><td>Approval-rate lift increases losses (mis-set thresholds)</td><td>M</td><td>H</td><td>High</td><td>Threshold simulator, phased rollout, A/B testing</td><td>Risk Mgr</td><td>Open</td><td>Bi-weekly</td></tr>
+<tr><td>R-08</td><td>Business</td><td>Stakeholder misalignment on scope/priorities</td><td>M</td><td>M</td><td>Medium</td><td>Steering cadence, clear PRD, sign-off gates</td><td>PM</td><td>Open</td><td>Monthly</td></tr>
+<tr><td>R-09</td><td>Business</td><td>ROI not realized within projected horizon</td><td>L</td><td>H</td><td>High</td><td>Phased value tracking, early shadow validation</td><td>PM/Finance</td><td>Open</td><td>Quarterly</td></tr>
+<tr><td>R-10</td><td>Regulatory</td><td>Explainability mandate not met for declines</td><td>L</td><td>H</td><td>High</td><td>SHAP reasons, adverse-action notices, 100% coverage</td><td>Compliance</td><td>Open</td><td>Monthly</td></tr>
+<tr><td>R-11</td><td>Regulatory</td><td>RBI digital-lending non-compliance (fund-flow, KFS)</td><td>L</td><td>H</td><td>High</td><td>Compliance review gate, legal sign-off</td><td>Compliance</td><td>Open</td><td>Quarterly</td></tr>
+<tr><td>R-12</td><td>Regulatory</td><td>DPDP breach in data sourcing/consent</td><td>M</td><td>H</td><td>High</td><td>Consent management, data minimization, PII controls</td><td>Compliance/DPO</td><td>Open</td><td>Monthly</td></tr>
+<tr><td>R-13</td><td>Regulatory</td><td>Model bias / disparate impact</td><td>M</td><td>H</td><td>High</td><td>Bias testing suite, protected-attribute exclusion</td><td>ML/Compliance</td><td>Open</td><td>Per model</td></tr>
+<tr><td>R-14</td><td>Security</td><td>Data breach of PII / credit data</td><td>L</td><td>H</td><td>Critical</td><td>Encryption, RBAC, secrets mgmt, pen testing</td><td>Security</td><td>Open</td><td>Quarterly</td></tr>
+<tr><td>R-15</td><td>Security</td><td>Model inversion / extraction attack</td><td>L</td><td>M</td><td>Medium</td><td>Rate limiting, output minimization, monitoring</td><td>Security/ML</td><td>Open</td><td>Quarterly</td></tr>
+<tr><td>R-16</td><td>Security</td><td>API abuse / credential leakage</td><td>M</td><td>M</td><td>Medium</td><td>Key rotation, JWT, anomaly detection, WAF</td><td>Security</td><td>Open</td><td>Monthly</td></tr>
+<tr><td>R-17</td><td>Operational</td><td>Key-person dependency / talent attrition</td><td>M</td><td>H</td><td>High</td><td>Documentation, pairing, knowledge redundancy</td><td>Eng Mgr</td><td>Open</td><td>Monthly</td></tr>
+<tr><td>R-18</td><td>Operational</td><td>Third-party (bureau/AA) dependency outage</td><td>M</td><td>M</td><td>Medium</td><td>Fallbacks, caching, multi-vendor strategy</td><td>Backend Eng</td><td>Open</td><td>Quarterly</td></tr>
+<tr><td>R-19</td><td>Operational</td><td>Team capacity shortfall vs sprint plan</td><td>M</td><td>M</td><td>Medium</td><td>Buffer capacity, scope flexing, prioritization</td><td>PM/Eng Mgr</td><td>Open</td><td>Per sprint</td></tr>
+<tr><td>R-20</td><td>Financial</td><td>Infra cost overrun at scale</td><td>M</td><td>M</td><td>Medium</td><td>Cost monitoring, autoscaling caps, reserved capacity</td><td>Eng Mgr/Finance</td><td>Open</td><td>Monthly</td></tr>
+<tr><td>R-21</td><td>Financial</td><td>LLM inference cost grows unbounded</td><td>M</td><td>M</td><td>Medium</td><td>Caching, prompt limits, usage budgets</td><td>ML Lead</td><td>Open</td><td>Monthly</td></tr>
+<tr><td>R-22</td><td>Technical</td><td>LLM assistant hallucinates risk facts</td><td>M</td><td>H</td><td>High</td><td>Grounding on SHAP, guardrails, human review</td><td>ML Lead</td><td>Open</td><td>Monthly</td></tr>
+</tbody>
+</table>
+
+<h2>2. Risk Heat Map (Probability vs Impact)</h2>
+<table>
+<thead><tr><th>Prob \ Impact</th><th>Low Impact</th><th>Medium Impact</th><th>High Impact</th></tr></thead>
+<tbody>
+<tr><td><strong>High Prob</strong></td><td>&mdash;</td><td>&mdash;</td><td>R-01</td></tr>
+<tr><td><strong>Medium Prob</strong></td><td>&mdash;</td><td>R-03, R-08, R-16, R-18, R-19, R-20, R-21</td><td>R-02, R-04, R-06, R-07, R-12, R-13, R-17, R-22</td></tr>
+<tr><td><strong>Low Prob</strong></td><td>&mdash;</td><td>R-15</td><td>R-05, R-09, R-10, R-11, R-14</td></tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Insight:</strong> The dominant risk cluster is Medium-probability / High-impact &mdash; model quality, adoption, and regulatory/data risks. These need active, scheduled mitigation, not just monitoring.</li>
+<li><strong>Insight:</strong> R-01 (drift) and R-14 (breach) are the two Critical risks; treat as standing agenda items.</li>
+</ul>
+
+<h2>3. Escalation Matrix</h2>
+<table>
+<thead><tr><th>Severity</th><th>Escalate To</th><th>Response SLA</th></tr></thead>
+<tbody>
+<tr><td>Critical</td><td>CRO + CTO + Steering Committee</td><td>Within 24 hours</td></tr>
+<tr><td>High</td><td>Risk Manager + Eng Manager + PM</td><td>Within 3 business days</td></tr>
+<tr><td>Medium</td><td>Workstream lead</td><td>Within sprint</td></tr>
+<tr><td>Low</td><td>Owner monitors</td><td>Next review cycle</td></tr>
+</tbody>
+</table>
+
+<h2>4. Risk Review Cadence</h2>
+<ul>
+<li><strong>Weekly:</strong> Open Critical/High risks reviewed at delivery stand-up.</li>
+<li><strong>Bi-weekly:</strong> Full register reviewed at sprint retro; statuses updated.</li>
+<li><strong>Monthly:</strong> Risk report to steering committee; heat map refreshed.</li>
+<li><strong>Quarterly:</strong> Deep review of regulatory, security, and financial risks with leadership.</li>
+</ul>
+
+<h2>Next Steps | Open Questions | Owner | Review</h2>
+<p><strong>NEXT STEPS:</strong> Assign secondary owners; set quantitative alert thresholds for R-01/R-07; schedule first security pen test.</p>
+<p><strong>OPEN QUESTIONS:</strong> What is the agreed loss tolerance for approval-rate experiments (R-07)? Single or multi-vendor bureau strategy (R-18)?</p>
+<p><strong>DOCUMENT OWNER:</strong> Senior Product Manager, Risk &amp; Decisioning</p>
+<p><strong>REVIEW DATE:</strong> Bi-weekly; full refresh 15 September 2026.</p>

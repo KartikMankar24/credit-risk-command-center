@@ -1,0 +1,106 @@
+<h1>Document 13 — QA &amp; Testing Strategy</h1>
+
+<table>
+<thead><tr><th>Field</th><th>Value</th></tr></thead>
+<tbody>
+<tr><td><strong>Document Title</strong></td><td>QA &amp; Testing Strategy: AI Credit Risk Decision Engine</td></tr>
+<tr><td><strong>Version</strong></td><td>1.0</td></tr>
+<tr><td><strong>Date</strong></td><td>15 June 2026</td></tr>
+<tr><td><strong>Author</strong></td><td>QA Lead + Senior PM</td></tr>
+<tr><td><strong>Status</strong></td><td>Approved</td></tr>
+<tr><td><strong>Audience</strong></td><td>QA, Engineering, ML, Product, Compliance</td></tr>
+<tr><td><strong>Purpose</strong></td><td>Define the testing approach across software, ML, API, and dashboard layers</td></tr>
+</tbody>
+</table>
+
+<h2>1. Testing Pyramid</h2>
+<table>
+<thead><tr><th>Layer</th><th>Scope</th><th>Examples</th><th>Owner</th></tr></thead>
+<tbody>
+<tr><td>Unit</td><td>Individual functions</td><td>Score mapping, WOE transform, rule evaluation, API handlers</td><td>Devs</td></tr>
+<tr><td>Integration</td><td>Module interactions</td><td>Ingestion&rarr;features&rarr;score&rarr;decision pipeline</td><td>Devs/QA</td></tr>
+<tr><td>System</td><td>Full end-to-end flow</td><td>Application in &rarr; decision out via API + persistence</td><td>QA</td></tr>
+<tr><td>UAT</td><td>Business acceptance</td><td>Analyst/risk validate decisions &amp; dashboards</td><td>Business + QA</td></tr>
+</tbody>
+</table>
+
+<h2>2. ML-Specific Testing</h2>
+<ul>
+<li><strong>Data validation:</strong> Great Expectations suites for schema, ranges, nulls, and distribution checks on every ingestion run.</li>
+<li><strong>Model performance regression:</strong> Block deployment if AUC/KS/Gini drop beyond tolerance vs the registered champion.</li>
+<li><strong>Bias &amp; fairness:</strong> Disparate-impact ratio and equal-opportunity checks across monitored attributes (gender, geography).</li>
+<li><strong>Adversarial input:</strong> Boundary, malformed, and out-of-distribution inputs must fail gracefully (no crash, sane fallback).</li>
+<li><strong>Drift detection:</strong> PSI/CSI thresholds validated in staging; alerts verified end-to-end.</li>
+</ul>
+
+<h2>3. API Testing</h2>
+<ul>
+<li><strong>Functional:</strong> One positive + multiple negative cases per endpoint (auth, validation, not-found, rate-limit).</li>
+<li><strong>Load:</strong> Target 1000 req/min sustained; verify p99 &lt; 200ms and no error-rate spike.</li>
+<li><strong>Security:</strong> OWASP Top 10 &mdash; injection, broken auth, sensitive-data exposure, rate-limit bypass, etc.</li>
+<li><strong>Contract:</strong> Schema/contract tests so partner integrations don't break on changes.</li>
+</ul>
+
+<h2>4. Dashboard Testing</h2>
+<ul>
+<li><strong>Visual regression:</strong> Snapshot key pages; flag unintended UI changes.</li>
+<li><strong>Data accuracy:</strong> Reconcile dashboard KPIs against source-of-truth queries.</li>
+<li><strong>Performance:</strong> Page load &lt; 3s on representative data volumes.</li>
+</ul>
+
+<h2>5. Test Case Format (Sample Cases)</h2>
+<table>
+<thead><tr><th>ID</th><th>Module</th><th>Test Name</th><th>Precondition</th><th>Steps</th><th>Expected Result</th><th>Actual</th><th>Status</th></tr></thead>
+<tbody>
+<tr><td>TC-001</td><td>API /predict</td><td>Valid approve decision</td><td>Valid token, healthy model</td><td>POST valid low-risk payload</td><td>200, decision=APPROVE, reasons present</td><td>&mdash;</td><td>Not Run</td></tr>
+<tr><td>TC-002</td><td>API /predict</td><td>Validation error on bad age</td><td>Valid token</td><td>POST age=10</td><td>422 VALIDATION_ERROR</td><td>&mdash;</td><td>Not Run</td></tr>
+<tr><td>TC-003</td><td>API /predict</td><td>Auth rejection</td><td>No API key</td><td>POST valid payload</td><td>401 AUTH_MISSING_KEY</td><td>&mdash;</td><td>Not Run</td></tr>
+<tr><td>TC-004</td><td>Decision Engine</td><td>Knockout overrides score</td><td>blacklist_flag=1, high score</td><td>Evaluate decision</td><td>Decision=REJECT with knockout reason</td><td>&mdash;</td><td>Not Run</td></tr>
+<tr><td>TC-005</td><td>ML Model</td><td>Performance regression gate</td><td>Candidate model trained</td><td>Run eval vs champion</td><td>Block if AUC drop &gt; tolerance</td><td>&mdash;</td><td>Not Run</td></tr>
+<tr><td>TC-006</td><td>Explainability</td><td>SHAP reasons present</td><td>Scored case</td><td>Call /explain</td><td>Top-N SHAP values returned</td><td>&mdash;</td><td>Not Run</td></tr>
+<tr><td>TC-007</td><td>Dashboard</td><td>KPI accuracy</td><td>Known dataset</td><td>Load risk page</td><td>Approval rate matches source query</td><td>&mdash;</td><td>Not Run</td></tr>
+<tr><td>TC-008</td><td>Drift</td><td>PSI alert fires</td><td>Shifted feature distribution</td><td>Run monitoring</td><td>Alert raised at PSI&gt;0.2</td><td>&mdash;</td><td>Not Run</td></tr>
+</tbody>
+</table>
+
+<h2>6. UAT Checklist (Business Users)</h2>
+<ul>
+<li>Decisions for known cases match expert judgment.</li>
+<li>Reasons are understandable and accurate.</li>
+<li>Dashboard numbers reconcile with existing MIS.</li>
+<li>Override flow works and is captured.</li>
+<li>Adverse-action notices are compliant and clear.</li>
+<li>Performance feels responsive (&lt;3s pages, fast decisions).</li>
+</ul>
+
+<h2>7. Bug Severity Classification</h2>
+<table>
+<thead><tr><th>Severity</th><th>Definition</th><th>Example</th><th>SLA</th></tr></thead>
+<tbody>
+<tr><td>S1 Critical</td><td>Production down / wrong decisions / data leak</td><td>Engine approves knockouts</td><td>Immediate</td></tr>
+<tr><td>S2 High</td><td>Major function broken, no workaround</td><td>/predict returns 500s</td><td>&lt; 1 day</td></tr>
+<tr><td>S3 Medium</td><td>Function impaired, workaround exists</td><td>Dashboard KPI mismatch</td><td>&lt; 1 sprint</td></tr>
+<tr><td>S4 Low</td><td>Cosmetic / minor</td><td>UI label typo</td><td>Backlog</td></tr>
+</tbody>
+</table>
+
+<h2>8. Test Coverage Targets</h2>
+<ul>
+<li>Code coverage: minimum 80% overall; 90%+ on decision engine &amp; scoring logic.</li>
+<li>Critical paths (decision, knockouts, auth): 100% covered.</li>
+<li>All API endpoints: positive + negative cases.</li>
+</ul>
+
+<h2>9. Regression Testing Cadence</h2>
+<ul>
+<li>Automated regression on every PR (CI gate).</li>
+<li>Full regression suite before each release.</li>
+<li>Model regression on every candidate model.</li>
+<li>Nightly smoke tests against staging.</li>
+</ul>
+
+<h2>Next Steps | Open Questions | Owner | Review</h2>
+<p><strong>NEXT STEPS:</strong> Build automated test suites in CI; set up Great Expectations; define performance-regression tolerances with Risk.</p>
+<p><strong>OPEN QUESTIONS:</strong> What is the acceptable AUC drop tolerance for the regression gate? Which attributes are in-scope for fairness testing?</p>
+<p><strong>DOCUMENT OWNER:</strong> QA Lead + Senior PM</p>
+<p><strong>REVIEW DATE:</strong> 15 September 2026, or on major release.</p>

@@ -1,0 +1,169 @@
+<h1>Document 10 — Data Dictionary</h1>
+
+<table>
+<thead><tr><th>Field</th><th>Value</th></tr></thead>
+<tbody>
+<tr><td><strong>Document Title</strong></td><td>Data Dictionary: AI Credit Risk Decision Engine</td></tr>
+<tr><td><strong>Version</strong></td><td>1.0</td></tr>
+<tr><td><strong>Date</strong></td><td>15 June 2026</td></tr>
+<tr><td><strong>Author</strong></td><td>Senior PM + Data Engineering</td></tr>
+<tr><td><strong>Status</strong></td><td>Baseline</td></tr>
+<tr><td><strong>Audience</strong></td><td>Data, ML, Risk, Compliance, QA</td></tr>
+<tr><td><strong>Purpose</strong></td><td>Catalog every feature with type, meaning, source, validity, and risk relevance</td></tr>
+</tbody>
+</table>
+
+<h2>1. Applicant Demographics</h2>
+<table>
+<thead><tr><th>Field</th><th>Type</th><th>Description</th><th>Business Meaning</th><th>Source</th><th>Valid Range</th><th>Missing % Threshold</th><th>Risk Relevance</th></tr></thead>
+<tbody>
+<tr><td>applicant_id</td><td>string</td><td>Unique applicant identifier</td><td>Primary key</td><td>LOS</td><td>non-null unique</td><td>0%</td><td>None (key)</td></tr>
+<tr><td>age</td><td>int</td><td>Applicant age in years</td><td>Life-stage risk</td><td>LOS/KYC</td><td>18&ndash;75</td><td>0%</td><td>Medium</td></tr>
+<tr><td>gender</td><td>cat</td><td>Gender</td><td>Monitored for bias only</td><td>KYC</td><td>M/F/O</td><td>2%</td><td>Excluded from model (fairness)</td></tr>
+<tr><td>marital_status</td><td>cat</td><td>Marital status</td><td>Stability proxy</td><td>LOS</td><td>enum</td><td>5%</td><td>Low</td></tr>
+<tr><td>city_tier</td><td>cat</td><td>City tier (1/2/3)</td><td>Geographic risk</td><td>Derived/PIN</td><td>1&ndash;3</td><td>3%</td><td>Medium</td></tr>
+<tr><td>residence_type</td><td>cat</td><td>Owned/rented</td><td>Stability proxy</td><td>LOS</td><td>enum</td><td>8%</td><td>Medium</td></tr>
+</tbody>
+</table>
+
+<h2>2. Income and Employment</h2>
+<table>
+<thead><tr><th>Field</th><th>Type</th><th>Description</th><th>Business Meaning</th><th>Source</th><th>Valid Range</th><th>Missing % Threshold</th><th>Risk Relevance</th></tr></thead>
+<tbody>
+<tr><td>monthly_income</td><td>float</td><td>Net monthly income</td><td>Repayment capacity</td><td>Banking/payslip</td><td>&gt; 0</td><td>1%</td><td>High</td></tr>
+<tr><td>employment_type</td><td>cat</td><td>Salaried/self-employed</td><td>Income stability</td><td>LOS</td><td>enum</td><td>0%</td><td>High</td></tr>
+<tr><td>employer_category</td><td>cat</td><td>Employer tier/segment</td><td>Income reliability</td><td>LOS</td><td>enum</td><td>10%</td><td>Medium</td></tr>
+<tr><td>work_experience_years</td><td>float</td><td>Total work experience</td><td>Stability</td><td>LOS</td><td>0&ndash;50</td><td>8%</td><td>Medium</td></tr>
+<tr><td>income_verified_flag</td><td>bool</td><td>Income documentarily verified</td><td>Data trust</td><td>Ops</td><td>0/1</td><td>0%</td><td>High</td></tr>
+</tbody>
+</table>
+
+<h2>3. Loan Details</h2>
+<table>
+<thead><tr><th>Field</th><th>Type</th><th>Description</th><th>Business Meaning</th><th>Source</th><th>Valid Range</th><th>Missing % Threshold</th><th>Risk Relevance</th></tr></thead>
+<tbody>
+<tr><td>loan_amount</td><td>float</td><td>Requested principal</td><td>Exposure (EAD driver)</td><td>LOS</td><td>&gt; 0</td><td>0%</td><td>High</td></tr>
+<tr><td>tenure_months</td><td>int</td><td>Loan tenure</td><td>Duration risk</td><td>LOS</td><td>3&ndash;84</td><td>0%</td><td>Medium</td></tr>
+<tr><td>interest_rate</td><td>float</td><td>Offered APR</td><td>Pricing/risk-based</td><td>Pricing engine</td><td>8&ndash;36%</td><td>0%</td><td>Medium</td></tr>
+<tr><td>loan_purpose</td><td>cat</td><td>Stated purpose</td><td>Purpose risk</td><td>LOS</td><td>enum</td><td>5%</td><td>Low</td></tr>
+<tr><td>product_type</td><td>cat</td><td>PL/BNPL/SME</td><td>Product segmentation</td><td>LOS</td><td>enum</td><td>0%</td><td>Medium</td></tr>
+</tbody>
+</table>
+
+<h2>4. Credit Bureau Data</h2>
+<table>
+<thead><tr><th>Field</th><th>Type</th><th>Description</th><th>Business Meaning</th><th>Source</th><th>Valid Range</th><th>Missing % Threshold</th><th>Risk Relevance</th></tr></thead>
+<tbody>
+<tr><td>bureau_score</td><td>int</td><td>CIBIL/CRIF score</td><td>External creditworthiness</td><td>Bureau</td><td>300&ndash;900 / -1 (NTC)</td><td>15% (NTC)</td><td>High</td></tr>
+<tr><td>num_active_loans</td><td>int</td><td>Active credit accounts</td><td>Leverage</td><td>Bureau</td><td>0&ndash;50</td><td>15%</td><td>High</td></tr>
+<tr><td>total_outstanding</td><td>float</td><td>Total outstanding debt</td><td>Indebtedness</td><td>Bureau</td><td>&ge; 0</td><td>15%</td><td>High</td></tr>
+<tr><td>credit_utilization</td><td>float</td><td>Revolving utilization ratio</td><td>Credit stress</td><td>Bureau</td><td>0&ndash;1</td><td>20%</td><td>High</td></tr>
+<tr><td>num_enquiries_6m</td><td>int</td><td>Bureau enquiries last 6m</td><td>Credit hunger</td><td>Bureau</td><td>0&ndash;30</td><td>15%</td><td>Medium</td></tr>
+<tr><td>oldest_account_age_months</td><td>int</td><td>Credit history length</td><td>Track record</td><td>Bureau</td><td>0&ndash;480</td><td>15%</td><td>Medium</td></tr>
+</tbody>
+</table>
+
+<h2>5. Banking Behaviour</h2>
+<table>
+<thead><tr><th>Field</th><th>Type</th><th>Description</th><th>Business Meaning</th><th>Source</th><th>Valid Range</th><th>Missing % Threshold</th><th>Risk Relevance</th></tr></thead>
+<tbody>
+<tr><td>avg_bank_balance</td><td>float</td><td>Avg monthly balance</td><td>Liquidity buffer</td><td>AA/statements</td><td>&ge; 0</td><td>12%</td><td>High</td></tr>
+<tr><td>salary_credit_regularity</td><td>float</td><td>Salary credit consistency score</td><td>Income stability</td><td>AA</td><td>0&ndash;1</td><td>15%</td><td>High</td></tr>
+<tr><td>avg_monthly_inflow</td><td>float</td><td>Average credits</td><td>Cashflow capacity</td><td>AA</td><td>&ge; 0</td><td>12%</td><td>High</td></tr>
+<tr><td>avg_monthly_outflow</td><td>float</td><td>Average debits</td><td>Spend behavior</td><td>AA</td><td>&ge; 0</td><td>12%</td><td>Medium</td></tr>
+<tr><td>bounce_count_3m</td><td>int</td><td>Cheque/ACH bounces last 3m</td><td>Repayment stress</td><td>AA</td><td>0&ndash;30</td><td>12%</td><td>High</td></tr>
+</tbody>
+</table>
+
+<h2>6. Delinquency History</h2>
+<table>
+<thead><tr><th>Field</th><th>Type</th><th>Description</th><th>Business Meaning</th><th>Source</th><th>Valid Range</th><th>Missing % Threshold</th><th>Risk Relevance</th></tr></thead>
+<tbody>
+<tr><td>max_dpd_12m</td><td>int</td><td>Max days-past-due last 12m</td><td>Delinquency severity</td><td>Bureau/internal</td><td>0&ndash;180</td><td>15%</td><td>High</td></tr>
+<tr><td>num_dpd_30plus_12m</td><td>int</td><td>Count of 30+ DPD events</td><td>Chronic delinquency</td><td>Bureau</td><td>0&ndash;24</td><td>15%</td><td>High</td></tr>
+<tr><td>ever_npa_flag</td><td>bool</td><td>Ever classified NPA</td><td>Severe risk marker</td><td>Internal</td><td>0/1</td><td>5%</td><td>High</td></tr>
+<tr><td>num_writeoffs</td><td>int</td><td>Past write-offs/settlements</td><td>Loss history</td><td>Bureau</td><td>0&ndash;10</td><td>15%</td><td>High</td></tr>
+</tbody>
+</table>
+
+<h2>7. Fraud Signals</h2>
+<table>
+<thead><tr><th>Field</th><th>Type</th><th>Description</th><th>Business Meaning</th><th>Source</th><th>Valid Range</th><th>Missing % Threshold</th><th>Risk Relevance</th></tr></thead>
+<tbody>
+<tr><td>device_risk_score</td><td>float</td><td>Device fingerprint risk</td><td>Fraud likelihood</td><td>Fraud engine</td><td>0&ndash;1</td><td>10%</td><td>High (knockout)</td></tr>
+<tr><td>identity_match_flag</td><td>bool</td><td>KYC identity match</td><td>Identity integrity</td><td>KYC</td><td>0/1</td><td>0%</td><td>High (knockout)</td></tr>
+<tr><td>velocity_flag</td><td>bool</td><td>Multiple rapid applications</td><td>Fraud ring signal</td><td>Fraud engine</td><td>0/1</td><td>5%</td><td>High</td></tr>
+<tr><td>blacklist_flag</td><td>bool</td><td>On internal/negative list</td><td>Hard reject</td><td>Internal</td><td>0/1</td><td>0%</td><td>High (knockout)</td></tr>
+</tbody>
+</table>
+
+<h2>8. Engineered Features</h2>
+<table>
+<thead><tr><th>Field</th><th>Type</th><th>Description</th><th>Business Meaning</th><th>Source</th><th>Valid Range</th><th>Missing % Threshold</th><th>Risk Relevance</th></tr></thead>
+<tbody>
+<tr><td>foir</td><td>float</td><td>Fixed obligations to income ratio</td><td>Repayment capacity</td><td>Derived</td><td>0&ndash;2</td><td>2%</td><td>High</td></tr>
+<tr><td>loan_to_income</td><td>float</td><td>Loan amount / annual income</td><td>Leverage</td><td>Derived</td><td>0&ndash;10</td><td>1%</td><td>High</td></tr>
+<tr><td>emi_to_income</td><td>float</td><td>Proposed EMI / income</td><td>Affordability</td><td>Derived</td><td>0&ndash;1</td><td>1%</td><td>High</td></tr>
+<tr><td>woe_bureau_score</td><td>float</td><td>WOE-transformed bureau score</td><td>Scorecard input</td><td>Derived</td><td>bounded</td><td>0%</td><td>High</td></tr>
+<tr><td>inflow_volatility</td><td>float</td><td>Std-dev of monthly inflow</td><td>Income volatility</td><td>Derived (AA)</td><td>&ge; 0</td><td>12%</td><td>Medium</td></tr>
+<tr><td>credit_mix_ratio</td><td>float</td><td>Secured/unsecured mix</td><td>Portfolio quality</td><td>Derived (bureau)</td><td>0&ndash;1</td><td>15%</td><td>Medium</td></tr>
+</tbody>
+</table>
+
+<h2>9. Data Lineage Diagram</h2>
+<pre>
+Sources                Ingestion        Processing          Features         Model/Decision
+-------                ---------        ----------          --------         --------------
+LOS application  --\
+Bureau pull      ---+--> Validation --> Cleaning/Norm --> WOE/IV + derived --> Ensemble --> Decision
+AA cashflow      ---/    (GE rules)     (imputation)      (feature store)     (PD/score)   (+audit)
+Fraud engine     --/
+</pre>
+
+<h2>10. Feature Versioning Policy</h2>
+<ul>
+<li>Each feature has a semantic version; bin/transform changes increment the version.</li>
+<li>Feature definitions are stored in the feature store with effective-from dates.</li>
+<li>Models pin the exact feature versions used; point-in-time correctness enforced for training.</li>
+<li>Breaking changes require a new model version and revalidation.</li>
+</ul>
+
+<h2>11. PII Classification</h2>
+<table>
+<thead><tr><th>Classification</th><th>Fields</th><th>Handling</th></tr></thead>
+<tbody>
+<tr><td>PII</td><td>applicant_id, name, PAN/Aadhaar ref, contact</td><td>Encrypted, tokenized, least-privilege, DPDP consent</td></tr>
+<tr><td>Sensitive</td><td>monthly_income, bureau_score, banking behaviour, delinquency</td><td>Encrypted, role-restricted</td></tr>
+<tr><td>Public/Derived</td><td>city_tier, foir, woe_* features</td><td>Standard controls</td></tr>
+</tbody>
+</table>
+
+<h2>12. Data Quality Rules (Examples)</h2>
+<table>
+<thead><tr><th>Feature</th><th>Rule</th></tr></thead>
+<tbody>
+<tr><td>age</td><td>Integer 18&ndash;75; reject otherwise</td></tr>
+<tr><td>monthly_income</td><td>&gt; 0; flag if &gt; 99th percentile (outlier)</td></tr>
+<tr><td>bureau_score</td><td>300&ndash;900 or -1 (NTC); else error</td></tr>
+<tr><td>credit_utilization</td><td>0&ndash;1; clip if slightly &gt;1</td></tr>
+<tr><td>foir</td><td>0&ndash;2; recompute if out of range</td></tr>
+</tbody>
+</table>
+
+<h2>13. Approved Transformations</h2>
+<table>
+<thead><tr><th>Feature</th><th>Approved Transformation</th></tr></thead>
+<tbody>
+<tr><td>bureau_score</td><td>WOE binning; NTC handled as separate bin</td></tr>
+<tr><td>monthly_income</td><td>Log transform; outlier capping at p99</td></tr>
+<tr><td>credit_utilization</td><td>Clipping [0,1]; WOE binning</td></tr>
+<tr><td>foir / loan_to_income</td><td>Ratio derivation; capping</td></tr>
+<tr><td>categorical fields</td><td>WOE encoding (no one-hot for scorecard)</td></tr>
+</tbody>
+</table>
+
+<h2>Next Steps | Open Questions | Owner | Review</h2>
+<p><strong>NEXT STEPS:</strong> Sync dictionary with the feature store schema; lock PII classification with Compliance; automate data-quality rules in Great Expectations.</p>
+<p><strong>OPEN QUESTIONS:</strong> Which alt-data fields are DPDP-approved for v1.0? Is gender retained only for bias monitoring (confirmed excluded from scoring)?</p>
+<p><strong>DOCUMENT OWNER:</strong> Senior PM + Data Engineering</p>
+<p><strong>REVIEW DATE:</strong> 15 September 2026, or on feature-set change.</p>

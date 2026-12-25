@@ -1,0 +1,111 @@
+<h1>Document 6 — Epics, User Stories &amp; Acceptance Criteria</h1>
+
+<table>
+<thead><tr><th>Field</th><th>Value</th></tr></thead>
+<tbody>
+<tr><td><strong>Document Title</strong></td><td>Epics, User Stories &amp; Acceptance Criteria: AI Credit Risk Decision Engine</td></tr>
+<tr><td><strong>Version</strong></td><td>1.0</td></tr>
+<tr><td><strong>Date</strong></td><td>15 June 2026</td></tr>
+<tr><td><strong>Author</strong></td><td>Senior Product Manager, Risk &amp; Decisioning</td></tr>
+<tr><td><strong>Status</strong></td><td>Ready for Backlog</td></tr>
+<tr><td><strong>Audience</strong></td><td>Engineering, QA, Product, Risk</td></tr>
+<tr><td><strong>Purpose</strong></td><td>Decompose the product into epics and implementable, testable user stories</td></tr>
+</tbody>
+</table>
+
+<h2>EPIC 1 — Credit Scoring Engine</h2>
+<p><strong>Description:</strong> Build the ML scoring engine (LightGBM + XGBoost) that produces PD, credit score, and risk band. <strong>Business Value:</strong> Superior rank-ordering directly reduces credit losses and enables differentiated pricing.</p>
+<table>
+<thead><tr><th>ID</th><th>User Story</th><th>Acceptance Criteria (Given/When/Then)</th><th>Pts</th><th>Priority</th><th>Dependencies</th></tr></thead>
+<tbody>
+<tr><td>E1-S1</td><td>As an ML Engineer, I want to train a LightGBM baseline, so that I have a performance benchmark.</td><td>Given a validated training set, When training runs, Then a model with AUC &ge; 0.74 is logged to MLflow with metrics.</td><td>5</td><td>P0</td><td>Data pipeline</td></tr>
+<tr><td>E1-S2</td><td>As an ML Engineer, I want an XGBoost+LightGBM ensemble, so that I maximize rank-ordering.</td><td>Given two tuned base models, When ensembled, Then validation AUC &ge; 0.78 and Gini &ge; 0.55.</td><td>8</td><td>P0</td><td>E1-S1</td></tr>
+<tr><td>E1-S3</td><td>As a Risk Manager, I want PD mapped to a 300&ndash;900 score, so that decisions are interpretable.</td><td>Given a PD output, When mapped, Then score is monotonic with PD and bands A&ndash;E are assigned.</td><td>3</td><td>P0</td><td>E1-S2</td></tr>
+<tr><td>E1-S4</td><td>As an ML Engineer, I want calibrated probabilities, so that PD reflects true default likelihood.</td><td>Given raw scores, When calibrated, Then calibration error (ECE) &lt; 0.05 on holdout.</td><td>5</td><td>P1</td><td>E1-S2</td></tr>
+<tr><td>E1-S5</td><td>As an ML Engineer, I want reproducible scoring, so that the same input yields the same score.</td><td>Given a fixed model version + input, When scored twice, Then outputs are identical.</td><td>3</td><td>P1</td><td>E1-S2</td></tr>
+</tbody>
+</table>
+
+<h2>EPIC 2 — Decision Engine</h2>
+<p><strong>Description:</strong> Convert scores into Approve / Review / Reject decisions via configurable policy rules with STP. <strong>Business Value:</strong> Consistent, fast, auditable decisions raise throughput and reduce risk variance.</p>
+<table>
+<thead><tr><th>ID</th><th>User Story</th><th>Acceptance Criteria (Given/When/Then)</th><th>Pts</th><th>Priority</th><th>Dependencies</th></tr></thead>
+<tbody>
+<tr><td>E2-S1</td><td>As a Risk Manager, I want configurable score thresholds, so that I control the decision bands.</td><td>Given threshold config, When a score is evaluated, Then the correct band (Approve/Review/Reject) is returned.</td><td>5</td><td>P0</td><td>E1-S3</td></tr>
+<tr><td>E2-S2</td><td>As a Credit Analyst, I want STP for clear cases, so that only borderline cases reach me.</td><td>Given Approve/Reject bands, When decided, Then the case auto-resolves without manual touch.</td><td>5</td><td>P0</td><td>E2-S1</td></tr>
+<tr><td>E2-S3</td><td>As a Compliance Officer, I want hard knockout rules, so that fraud/KYC fails are always rejected.</td><td>Given a knockout flag, When evaluated, Then decision is Reject regardless of score, with reason logged.</td><td>3</td><td>P0</td><td>E2-S1</td></tr>
+<tr><td>E2-S4</td><td>As a Credit Analyst, I want to override decisions with a reason, so that exceptions are captured.</td><td>Given a Review case, When I override, Then a mandatory reason is stored with my ID and timestamp.</td><td>3</td><td>P1</td><td>E2-S2</td></tr>
+<tr><td>E2-S5</td><td>As a Risk Manager, I want policy versioning, so that I can trace which rules applied to a decision.</td><td>Given a decision, When audited, Then the exact policy version and thresholds are retrievable.</td><td>5</td><td>P1</td><td>E2-S1</td></tr>
+</tbody>
+</table>
+
+<h2>EPIC 3 — Dashboard and Analytics</h2>
+<p><strong>Description:</strong> Role-scoped Streamlit dashboard for analysts, risk, RMs, and CXOs. <strong>Business Value:</strong> Real-time visibility and self-serve analytics across the organization.</p>
+<table>
+<thead><tr><th>ID</th><th>User Story</th><th>Acceptance Criteria (Given/When/Then)</th><th>Pts</th><th>Priority</th><th>Dependencies</th></tr></thead>
+<tbody>
+<tr><td>E3-S1</td><td>As a Credit Analyst, I want a single-case view, so that I see score, band, and reasons together.</td><td>Given a case ID, When opened, Then score, band, SHAP top-5, and history render in one screen.</td><td>5</td><td>P0</td><td>E1, E7</td></tr>
+<tr><td>E3-S2</td><td>As a Risk Manager, I want portfolio KPIs, so that I monitor approval rate, PD, DPD, NPA.</td><td>Given production data, When the page loads, Then KPIs render within 3s and refresh daily.</td><td>5</td><td>P0</td><td>E2</td></tr>
+<tr><td>E3-S3</td><td>As a Risk Manager, I want a what-if simulator, so that I model threshold changes.</td><td>Given a threshold change, When applied, Then projected approval rate and loss are shown.</td><td>8</td><td>P1</td><td>E3-S2</td></tr>
+<tr><td>E3-S4</td><td>As a CXO, I want an executive command center, so that I see growth-vs-risk at a glance.</td><td>Given role=CXO, When logged in, Then a 5-KPI executive view with drill-down is shown.</td><td>5</td><td>P1</td><td>E3-S2</td></tr>
+<tr><td>E3-S5</td><td>As a Risk Manager, I want vintage/cohort curves, so that I track portfolio quality over time.</td><td>Given disbursal cohorts, When viewed, Then vintage DPD curves render by month-on-book.</td><td>5</td><td>P2</td><td>E3-S2</td></tr>
+</tbody>
+</table>
+
+<h2>EPIC 4 — API and Integration</h2>
+<p><strong>Description:</strong> FastAPI backend exposing scoring/decisioning to the LOS and partners. <strong>Business Value:</strong> Enables real-time integration and future monetization.</p>
+<table>
+<thead><tr><th>ID</th><th>User Story</th><th>Acceptance Criteria (Given/When/Then)</th><th>Pts</th><th>Priority</th><th>Dependencies</th></tr></thead>
+<tbody>
+<tr><td>E4-S1</td><td>As a Backend Engineer, I want POST /predict, so that the LOS gets a decision.</td><td>Given a valid payload, When called, Then a decision+score+reasons return in &lt;200ms p99.</td><td>5</td><td>P0</td><td>E1, E2</td></tr>
+<tr><td>E4-S2</td><td>As a Backend Engineer, I want POST /score and /explain, so that I can fetch score and SHAP separately.</td><td>Given a valid payload, When called, Then /score returns score+band and /explain returns SHAP reasons.</td><td>3</td><td>P0</td><td>E1, E7</td></tr>
+<tr><td>E4-S3</td><td>As a Security Engineer, I want API key + JWT auth, so that access is controlled.</td><td>Given an invalid/missing token, When called, Then 401/403 is returned; valid tokens succeed.</td><td>5</td><td>P0</td><td>E4-S1</td></tr>
+<tr><td>E4-S4</td><td>As a Backend Engineer, I want rate limiting, so that the service is protected.</td><td>Given limit exceeded, When called, Then 429 with Retry-After is returned.</td><td>3</td><td>P1</td><td>E4-S1</td></tr>
+<tr><td>E4-S5</td><td>As a Credit Analyst, I want POST /batch/predict, so that I can score bulk files.</td><td>Given a batch file, When submitted, Then a job ID returns and results are retrievable on completion.</td><td>5</td><td>P2</td><td>E4-S1</td></tr>
+</tbody>
+</table>
+
+<h2>EPIC 5 — AI Underwriting Assistant</h2>
+<p><strong>Description:</strong> LLM assistant that explains decisions and drafts memos, grounded in SHAP. <strong>Business Value:</strong> Analyst productivity and consistent communication.</p>
+<table>
+<thead><tr><th>ID</th><th>User Story</th><th>Acceptance Criteria (Given/When/Then)</th><th>Pts</th><th>Priority</th><th>Dependencies</th></tr></thead>
+<tbody>
+<tr><td>E5-S1</td><td>As a Credit Analyst, I want a plain-language explanation, so that I understand the decision fast.</td><td>Given a decision + SHAP, When I ask, Then the assistant explains using only those facts, no fabrication.</td><td>8</td><td>P2</td><td>E7-S1</td></tr>
+<tr><td>E5-S2</td><td>As a Credit Analyst, I want auto-drafted decision memos, so that I save documentation time.</td><td>Given a decision, When requested, Then a structured memo is generated and editable.</td><td>5</td><td>P2</td><td>E5-S1</td></tr>
+<tr><td>E5-S3</td><td>As a Compliance Officer, I want adverse-action notices drafted, so that declines are defensible.</td><td>Given a Reject, When requested, Then a compliant adverse-action notice with reasons is produced.</td><td>5</td><td>P2</td><td>E5-S1</td></tr>
+<tr><td>E5-S4</td><td>As a Risk Manager, I want guardrails on the assistant, so that it never hallucinates risk facts.</td><td>Given an out-of-scope query, When asked, Then the assistant refuses and cites grounding limits.</td><td>5</td><td>P1</td><td>E5-S1</td></tr>
+<tr><td>E5-S5</td><td>As an RM, I want a customer-safe explanation, so that I can share reasons appropriately.</td><td>Given a decision, When requested, Then a customer-appropriate (no PII leakage) explanation is generated.</td><td>3</td><td>P2</td><td>E5-S1</td></tr>
+</tbody>
+</table>
+
+<h2>EPIC 6 — MLOps and Monitoring</h2>
+<p><strong>Description:</strong> MLflow + GitHub Actions pipeline with drift and performance monitoring. <strong>Business Value:</strong> Reliability, governance, and early-warning on degradation.</p>
+<table>
+<thead><tr><th>ID</th><th>User Story</th><th>Acceptance Criteria (Given/When/Then)</th><th>Pts</th><th>Priority</th><th>Dependencies</th></tr></thead>
+<tbody>
+<tr><td>E6-S1</td><td>As an ML Engineer, I want an MLflow registry, so that I version and promote models.</td><td>Given a trained model, When registered, Then it has a version, stage, and lineage metadata.</td><td>5</td><td>P1</td><td>E1</td></tr>
+<tr><td>E6-S2</td><td>As a Risk Manager, I want PSI/CSI drift alerts, so that I catch drift early.</td><td>Given PSI &gt; 0.2 on a key feature, When detected, Then an alert is raised to the risk channel.</td><td>5</td><td>P1</td><td>E6-S1</td></tr>
+<tr><td>E6-S3</td><td>As an ML Engineer, I want CI/CD for models, so that promotion is automated and gated.</td><td>Given a PR, When merged, Then tests + regression checks run and block on failure.</td><td>5</td><td>P1</td><td>E6-S1</td></tr>
+<tr><td>E6-S4</td><td>As a Risk Manager, I want champion/challenger, so that I safely test new models.</td><td>Given a challenger, When deployed, Then traffic is split and comparative metrics are tracked.</td><td>8</td><td>P1</td><td>E6-S1</td></tr>
+<tr><td>E6-S5</td><td>As an ML Engineer, I want automated retraining, so that the model stays fresh.</td><td>Given a schedule/trigger, When fired, Then retraining runs and a candidate is logged for review.</td><td>5</td><td>P2</td><td>E6-S1</td></tr>
+</tbody>
+</table>
+
+<h2>EPIC 7 — Compliance and Explainability</h2>
+<p><strong>Description:</strong> SHAP explanations, adverse-action reasons, bias testing, and audit lineage. <strong>Business Value:</strong> Regulatory defensibility and customer fairness.</p>
+<table>
+<thead><tr><th>ID</th><th>User Story</th><th>Acceptance Criteria (Given/When/Then)</th><th>Pts</th><th>Priority</th><th>Dependencies</th></tr></thead>
+<tbody>
+<tr><td>E7-S1</td><td>As a Compliance Officer, I want SHAP reasons per decision, so that every decision is explainable.</td><td>Given a scored case, When viewed, Then top-N SHAP reasons map to human-readable codes.</td><td>5</td><td>P0</td><td>E1-S2</td></tr>
+<tr><td>E7-S2</td><td>As a Compliance Officer, I want adverse-action reasons, so that declines are compliant.</td><td>Given a Reject, When generated, Then standardized adverse-action reasons are attached.</td><td>3</td><td>P0</td><td>E7-S1</td></tr>
+<tr><td>E7-S3</td><td>As a Compliance Officer, I want bias/fairness reports, so that I verify non-discrimination.</td><td>Given protected attributes, When tested, Then disparate-impact metrics are computed and flagged.</td><td>5</td><td>P1</td><td>E7-S1</td></tr>
+<tr><td>E7-S4</td><td>As a Compliance Officer, I want full audit lineage, so that I can answer regulator queries.</td><td>Given a decision ID, When queried, Then input, model version, policy, and reasons are retrievable.</td><td>5</td><td>P0</td><td>E2-S5</td></tr>
+<tr><td>E7-S5</td><td>As a Compliance Officer, I want consent &amp; PII governance, so that we meet DPDP.</td><td>Given a data pull, When processed, Then consent artifact is stored and PII is access-controlled.</td><td>5</td><td>P1</td><td>E7-S4</td></tr>
+</tbody>
+</table>
+
+<h2>Next Steps | Open Questions | Owner | Review</h2>
+<p><strong>NEXT STEPS:</strong> Estimate &amp; load stories into the sprint backlog (Document 8); confirm story points in planning poker; finalize dependency graph.</p>
+<p><strong>OPEN QUESTIONS:</strong> Is the LLM epic (E5) committed for v1.0 or pilot-only? What protected attributes are in-scope for bias testing under DPDP?</p>
+<p><strong>DOCUMENT OWNER:</strong> Senior Product Manager, Risk &amp; Decisioning</p>
+<p><strong>REVIEW DATE:</strong> Per-sprint grooming; full review 15 September 2026.</p>

@@ -1,0 +1,161 @@
+<h1>Document 3 — Business Case</h1>
+
+<table>
+<thead><tr><th>Field</th><th>Value</th></tr></thead>
+<tbody>
+<tr><td><strong>Document Title</strong></td><td>Business Case: AI Credit Risk Decision Engine</td></tr>
+<tr><td><strong>Version</strong></td><td>1.0</td></tr>
+<tr><td><strong>Date</strong></td><td>15 June 2026</td></tr>
+<tr><td><strong>Author</strong></td><td>Senior Product Manager, Risk &amp; Decisioning</td></tr>
+<tr><td><strong>Status</strong></td><td>For Investment Committee Approval</td></tr>
+<tr><td><strong>Audience</strong></td><td>Founders' Office, CFO, CRO, Investment Committee, Board</td></tr>
+<tr><td><strong>Purpose</strong></td><td>Justify funding and resourcing for an in-house AI Credit Risk Decision Engine with quantified ROI and risk-adjusted recommendation</td></tr>
+</tbody>
+</table>
+
+<h2>1. Executive Summary</h2>
+<p>We propose building an in-house <strong>AI Credit Risk Decision Engine</strong> that combines ML scoring (LightGBM + XGBoost), a governed scorecard with risk bands, an automated decision engine, an analytics dashboard, an LLM underwriting assistant, and an MLOps pipeline. Today our underwriting relies on a mix of rules and a legacy scorecard, producing inconsistent decisions, long turnaround times, and reactive risk management. Post-FLDG (5% first-loss cap) we retain more tail risk, making PD accuracy directly bottom-line relevant.</p>
+<p>The engine is projected to deliver a <strong>10&ndash;15% relative reduction in default rate</strong> and a <strong>5&ndash;8 percentage-point lift in approval rate</strong> on safe-to-approve segments, while cutting underwriting TAT by 60&ndash;70%. On a representative &#8377;1,000 Cr annual disbursement book, this translates to <strong>&#8377;28&ndash;42 Cr of annual risk-adjusted value</strong> against a Year-1 all-in cost of <strong>~&#8377;4.8&ndash;6.2 Cr</strong>, yielding a <strong>12-month ROI of ~250&ndash;400%</strong> and payback in under 4 months once at steady state. We recommend a <strong>BUILD</strong> approach, funded over a 16-week initial delivery with a phased 12-month roadmap.</p>
+
+<h2>2. Problem Statement</h2>
+<ul>
+<li><strong>Inconsistent decisioning:</strong> Override logic varies by analyst; no single source of truth for "why" a decision was made.</li>
+<li><strong>Sub-optimal risk-return:</strong> Rules + legacy scorecard under-rank-order risk, causing both avoidable defaults and missed good customers (false rejects).</li>
+<li><strong>Reactive risk management:</strong> Drift and NPA build-up are detected late, after losses materialize.</li>
+<li><strong>Regulatory exposure:</strong> Limited per-decision explainability and audit lineage create RBI/DPDP risk.</li>
+<li><strong>Operational drag:</strong> High manual effort per case caps throughput and inflates cost-to-underwrite.</li>
+</ul>
+
+<h2>3. Proposed Solution</h2>
+<p>A single, integrated, production-grade decision platform:</p>
+<table>
+<thead><tr><th>Capability</th><th>What It Does</th><th>Value</th></tr></thead>
+<tbody>
+<tr><td>ML Scoring Engine</td><td>LightGBM + XGBoost ensemble producing PD &amp; credit score</td><td>Superior rank-ordering &rarr; lower losses</td></tr>
+<tr><td>Governed Scorecard</td><td>WOE/IV risk bands aligned to ML score</td><td>Regulatory comfort &amp; monotonic interpretability</td></tr>
+<tr><td>Decision Engine</td><td>Score + policy rules &rarr; Approve / Review / Reject with STP</td><td>Consistency &amp; throughput</td></tr>
+<tr><td>Analytics Dashboard</td><td>Streamlit multi-page command center per persona</td><td>Real-time visibility &amp; control</td></tr>
+<tr><td>AI Underwriting Assistant</td><td>LLM that explains decisions &amp; drafts memos</td><td>Analyst productivity</td></tr>
+<tr><td>MLOps Pipeline</td><td>MLflow + GitHub Actions, drift &amp; performance monitoring</td><td>Reliability &amp; governance</td></tr>
+</tbody>
+</table>
+
+<h2>4. Strategic Alignment (Company OKRs)</h2>
+<table>
+<thead><tr><th>Company OKR</th><th>How This Product Contributes</th></tr></thead>
+<tbody>
+<tr><td>Grow disbursement book profitably (RoA &uarr;)</td><td>Approval-rate lift on safe segments + lower losses raises risk-adjusted yield</td></tr>
+<tr><td>Strengthen risk &amp; compliance posture</td><td>Explainable decisions, bias testing, full audit lineage</td></tr>
+<tr><td>Improve operational efficiency</td><td>STP + AI assistant cut cost-to-underwrite &amp; TAT</td></tr>
+<tr><td>Build defensible tech IP</td><td>In-house engine, no vendor lock-in, optional API monetization</td></tr>
+</tbody>
+</table>
+
+<h2>5. Financial Projections</h2>
+<p>Modeled on a representative <strong>&#8377;1,000 Cr annual disbursement</strong> book with a current default rate of ~5.0% and average approval rate of ~45%.</p>
+
+<h3>5.1 Development Cost (Year 1)</h3>
+<table>
+<thead><tr><th>Item</th><th>Basis</th><th>Cost (&#8377;)</th></tr></thead>
+<tbody>
+<tr><td>Core team (7 FTE &times; ~16 wks build + ongoing)</td><td>2 ML, 1 Data, 1 BE, 1 FE, 1 QA, 1 PM, blended &#8377;35&ndash;45 L/yr</td><td>2.6&ndash;3.2 Cr</td></tr>
+<tr><td>Data &amp; bureau/AA integration</td><td>Bureau pulls, AA setup, alt-data</td><td>0.4&ndash;0.6 Cr</td></tr>
+<tr><td>LLM / AI assistant (build + tokens)</td><td>API usage + guardrails</td><td>0.2&ndash;0.35 Cr</td></tr>
+<tr><td>One-time tooling &amp; setup</td><td>MLflow, CI/CD, security</td><td>0.15&ndash;0.25 Cr</td></tr>
+<tr><td><strong>Total Development (Y1)</strong></td><td></td><td><strong>~3.4&ndash;4.4 Cr</strong></td></tr>
+</tbody>
+</table>
+
+<h3>5.2 Operational Cost (Annual, steady state)</h3>
+<table>
+<thead><tr><th>Item</th><th>Basis</th><th>Cost (&#8377;)</th></tr></thead>
+<tbody>
+<tr><td>Cloud infra (AWS: compute, storage, serving)</td><td>10k API calls/day, HA</td><td>0.6&ndash;0.9 Cr</td></tr>
+<tr><td>MLOps &amp; monitoring</td><td>MLflow, observability, retraining compute</td><td>0.2&ndash;0.3 Cr</td></tr>
+<tr><td>LLM inference</td><td>Assistant usage at scale</td><td>0.15&ndash;0.3 Cr</td></tr>
+<tr><td>Run-team (2&ndash;3 FTE)</td><td>Maintenance &amp; iteration</td><td>0.9&ndash;1.2 Cr</td></tr>
+<tr><td><strong>Total OpEx (annual)</strong></td><td></td><td><strong>~1.85&ndash;2.7 Cr</strong></td></tr>
+</tbody>
+</table>
+
+<h3>5.3 Revenue / Value Impact (Annual)</h3>
+<table>
+<thead><tr><th>Lever</th><th>Assumption</th><th>Annual Value (&#8377;)</th></tr></thead>
+<tbody>
+<tr><td>Default reduction</td><td>Default rate 5.0% &rarr; 4.3&ndash;4.5% (10&ndash;15% relative); LGD ~60%</td><td>18&ndash;27 Cr loss avoided</td></tr>
+<tr><td>Approval-rate lift</td><td>+5&ndash;8 pp on safe segments; ~3.5% net margin on incremental good loans</td><td>8&ndash;12 Cr incremental margin</td></tr>
+<tr><td>Operational efficiency</td><td>60&ndash;70% TAT cut; analyst capacity reallocation</td><td>2&ndash;3 Cr</td></tr>
+<tr><td><strong>Total Annual Value</strong></td><td></td><td><strong>~28&ndash;42 Cr</strong></td></tr>
+</tbody>
+</table>
+
+<h3>5.4 ROI</h3>
+<table>
+<thead><tr><th>Horizon</th><th>Cumulative Cost (&#8377;)</th><th>Cumulative Value (&#8377;)</th><th>Net Benefit (&#8377;)</th><th>ROI</th></tr></thead>
+<tbody>
+<tr><td>12 months</td><td>~5.3&ndash;7.1 Cr (dev + part-year opex)</td><td>~20&ndash;32 Cr (ramped)</td><td>~14&ndash;25 Cr</td><td><strong>~250&ndash;400%</strong></td></tr>
+<tr><td>24 months</td><td>~7.2&ndash;9.8 Cr</td><td>~56&ndash;84 Cr</td><td>~48&ndash;74 Cr</td><td><strong>~650&ndash;850%</strong></td></tr>
+</tbody>
+</table>
+<blockquote>Payback period: under 4 months once the engine reaches steady-state production (typically month 6&ndash;7).</blockquote>
+
+<h2>6. Risk Assessment</h2>
+<table>
+<thead><tr><th>Category</th><th>Risk</th><th>Mitigation</th></tr></thead>
+<tbody>
+<tr><td>Technical</td><td>Model drift / degradation</td><td>PSI/CSI monitoring, automated retraining, champion/challenger</td></tr>
+<tr><td>Technical</td><td>Poor data quality / cold start</td><td>Data validation (Great Expectations), staged rollout on shadow mode</td></tr>
+<tr><td>Business</td><td>Low analyst adoption</td><td>Human-in-the-loop design, training, override capture, change management</td></tr>
+<tr><td>Business</td><td>Approval-rate vs loss trade-off mis-set</td><td>Threshold simulator, phased policy changes, A/B testing</td></tr>
+<tr><td>Regulatory</td><td>Explainability / bias non-compliance</td><td>SHAP reasons, bias testing, full lineage &amp; audit logs</td></tr>
+<tr><td>Regulatory</td><td>DPDP data-use breach</td><td>Consent management, data minimization, PII governance</td></tr>
+<tr><td>Operational</td><td>Talent dependency</td><td>Documentation, pairing, knowledge redundancy</td></tr>
+</tbody>
+</table>
+
+<h2>7. Build vs Buy vs Partner</h2>
+<table>
+<thead><tr><th>Option</th><th>Pros</th><th>Cons</th><th>Verdict</th></tr></thead>
+<tbody>
+<tr><td><strong>Build (in-house)</strong></td><td>Full control &amp; IP; tailored to our book; no per-decision vendor fees; monetizable API; data stays in-house</td><td>Higher upfront effort; talent dependency; longer time-to-first-value</td><td><strong>Recommended</strong></td></tr>
+<tr><td>Buy (decisioning SaaS)</td><td>Fast time-to-market; vendor-maintained</td><td>Recurring per-decision cost; limited customization; data leaves perimeter; weak differentiation</td><td>Rejected</td></tr>
+<tr><td>Partner (co-build / fintech infra)</td><td>Shared risk; some customization</td><td>Shared IP; dependency; integration overhead</td><td>Fallback only</td></tr>
+</tbody>
+</table>
+<p><strong>Rationale:</strong> Given that decisioning quality + governance is the strategic moat (per Market Research), owning the IP and data outweighs the speed advantage of buying. Build cost is recovered within the first year.</p>
+
+<h2>8. Success Metrics</h2>
+<ul>
+<li>Default rate reduction: 10&ndash;15% relative within 9 months of production.</li>
+<li>Approval-rate lift: +5&ndash;8 pp on safe segments without raising loss rate.</li>
+<li>Model performance: AUC &ge; 0.78, KS &ge; 35, Gini &ge; 0.55 at validation.</li>
+<li>TAT reduction: 60&ndash;70% on automated-eligible cases.</li>
+<li>Explainability coverage: 100% of decisions carry adverse-action reasons.</li>
+<li>Uptime: 99.9% for the decision API.</li>
+</ul>
+
+<h2>9. Recommendation &amp; Ask</h2>
+<p><strong>Recommendation:</strong> Approve a <strong>BUILD</strong> of the AI Credit Risk Decision Engine.</p>
+<p><strong>The Ask:</strong></p>
+<ul>
+<li>Funding of <strong>~&#8377;6 Cr for Year 1</strong> (development + part-year operations).</li>
+<li>A dedicated cross-functional team of <strong>7 FTE</strong> for 16 weeks, transitioning to a 2&ndash;3 FTE run-team.</li>
+<li>Executive sponsorship from CRO + CBO and a steering cadence.</li>
+<li>Approval to proceed with phased rollout (shadow &rarr; pilot &rarr; production).</li>
+</ul>
+
+<h2>Next Steps | Open Questions | Owner | Review</h2>
+<p><strong>NEXT STEPS:</strong></p>
+<ul>
+<li>Secure Investment Committee approval and budget allocation.</li>
+<li>Confirm representative book economics with Finance to finalize ROI inputs.</li>
+<li>Kick off team formation and Sprint 0.</li>
+</ul>
+<p><strong>OPEN QUESTIONS:</strong></p>
+<ul>
+<li>Is the &#8377;1,000 Cr book the right modeling baseline, or should we use blended multi-product economics?</li>
+<li>What hurdle rate / payback threshold must this clear for IC approval?</li>
+<li>Do we ring-fence budget for API monetization build in Year 1 or defer to Year 2?</li>
+</ul>
+<p><strong>DOCUMENT OWNER:</strong> Senior Product Manager, Risk &amp; Decisioning</p>
+<p><strong>REVIEW DATE:</strong> 15 September 2026, or upon IC decision.</p>
